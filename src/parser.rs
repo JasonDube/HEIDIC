@@ -52,8 +52,20 @@ impl Parser {
     }
     
     fn parse_item(&mut self) -> Result<Item> {
-        // Parse attributes first (if any)
-        let attrs = self.parse_attributes();
+        // Parse leading attributes: @[...] bracket attrs and the bare @entity
+        // marker, in any order.
+        let mut attrs = Vec::new();
+        let mut is_entity = false;
+        loop {
+            if self.check(&Token::At) {
+                attrs.extend(self.parse_attributes());
+            } else if self.check(&Token::EntityAttr) {
+                self.advance();
+                is_entity = true;
+            } else {
+                break;
+            }
+        }
         let is_hot = attrs.contains(&"hot".to_string());
         let is_cuda = attrs.contains(&"cuda".to_string());
         
@@ -141,6 +153,7 @@ impl Parser {
             Token::Fn => {
                 self.advance(); // consume 'fn'
                 let mut func = self.parse_function()?;
+                func.is_entity = is_entity;  // @entity marker (assignable to an entity)
                 // Check for @[launch(kernel = name)] in attributes
                 for attr in &attrs {
                     if attr.starts_with("launch:") {
@@ -633,7 +646,7 @@ impl Parser {
             params,
             return_type,
             body,
-            cuda_kernel: None,  // Will be set by caller if @[launch] attribute present
+            cuda_kernel: None, is_entity: false,  // Will be set by caller if @[launch] attribute present
         })
     }
     

@@ -150,7 +150,7 @@ impl TypeChecker {
                         params: ext.params.clone(),
                         return_type: ext.return_type.clone(),
                         body: Vec::new(), // Extern functions have no body
-                        cuda_kernel: None,
+                        cuda_kernel: None, is_entity: false,
                     };
                     self.functions.insert(ext.name.clone(), func_def);
                 }
@@ -173,7 +173,7 @@ impl TypeChecker {
                         params: Vec::new(), // No parameters
                         return_type: Type::I32, // Return pointer as i32 (opaque handle)
                         body: Vec::new(), // Generated function, no body
-                        cuda_kernel: None,
+                        cuda_kernel: None, is_entity: false,
                     };
                     self.functions.insert(accessor_name, func_def);
                     
@@ -185,7 +185,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::I32, // Returns 1 on success, 0 on failure
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(play_func_name, play_func);
                         
@@ -195,7 +195,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::Void,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(stop_func_name, stop_func);
                     }
@@ -210,7 +210,7 @@ impl TypeChecker {
                             params: vec![Param { name: "loop".to_string(), ty: Type::I32 }],
                             return_type: Type::I32,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(play_func.name.clone(), play_func);
                         
@@ -220,7 +220,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::Void,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(pause_func.name.clone(), pause_func);
                         
@@ -230,7 +230,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::Void,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(stop_func.name.clone(), stop_func);
                         
@@ -240,7 +240,7 @@ impl TypeChecker {
                             params: vec![Param { name: "seconds".to_string(), ty: Type::F64 }],
                             return_type: Type::Void,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(seek_func.name.clone(), seek_func);
                         
@@ -250,7 +250,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::I32,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(update_func.name.clone(), update_func);
                         
@@ -260,7 +260,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::I32,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(get_frame_func.name.clone(), get_frame_func);
                         
@@ -270,7 +270,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::I32,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(get_width_func.name.clone(), get_width_func);
                         
@@ -280,7 +280,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::I32,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(get_height_func.name.clone(), get_height_func);
                         
@@ -290,7 +290,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::F64,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(get_duration_func.name.clone(), get_duration_func);
                         
@@ -300,7 +300,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::F64,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(get_time_func.name.clone(), get_time_func);
                         
@@ -310,7 +310,7 @@ impl TypeChecker {
                             params: Vec::new(),
                             return_type: Type::I32,
                             body: Vec::new(),
-                            cuda_kernel: None,
+                            cuda_kernel: None, is_entity: false,
                         };
                         self.functions.insert(is_playing_func.name.clone(), is_playing_func);
                     }

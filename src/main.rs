@@ -24,6 +24,7 @@ fn main() -> Result<()> {
         eprintln!("Commands:");
         eprintln!("  compile <file>  - Compile a HEIDIC v2 source file");
         eprintln!("  run <file>      - Compile and run a HEIDIC v2 source file");
+        eprintln!("  symbols <file>  - List @entity functions as JSON (for the editor)");
         return Ok(());
     }
     
@@ -43,6 +44,12 @@ fn main() -> Result<()> {
             }
             let file_path = &args[2];
             compile_and_run(file_path)?;
+        }
+        "symbols" => {
+            if args.len() < 3 {
+                anyhow::bail!("Usage: heidic_v2 symbols <file>");
+            }
+            list_symbols(&args[2])?;
         }
         _ => {
             anyhow::bail!("Unknown command: {}. Use 'compile' or 'run'", command);
@@ -119,6 +126,40 @@ fn compile_file(file_path: &str) -> Result<()> {
     println!("\nCompile main with: g++ -std=c++17 -O3 {} -o {}", 
              output_path.display(), exe_name);
     
+    Ok(())
+}
+
+/// Emit the file's @entity functions as JSON, e.g.
+///   {"entity_functions":[{"name":"dog","params":["self"]}]}
+/// The World Builder reads this to populate the "assign script" dropdown for a
+/// selected object — so the editor never has to parse HEIDIC itself; the
+/// compiler stays the single source of truth about what's in a script.
+fn list_symbols(file_path: &str) -> Result<()> {
+    let source = preprocess::preprocess(file_path)
+        .with_context(|| format!("Failed to preprocess: {}", file_path))?;
+    let mut lexer = Lexer::new(&source);
+    let tokens = lexer.tokenize()?;
+    let mut parser = Parser::new(tokens);
+    let ast = parser.parse()?;
+
+    let mut out = String::from("{\"entity_functions\":[");
+    let mut first = true;
+    for item in &ast.items {
+        if let ast::Item::Function(f) = item {
+            if f.is_entity {
+                if !first { out.push(','); }
+                first = false;
+                out.push_str(&format!("{{\"name\":\"{}\",\"params\":[", f.name));
+                for (i, p) in f.params.iter().enumerate() {
+                    if i > 0 { out.push(','); }
+                    out.push_str(&format!("\"{}\"", p.name));
+                }
+                out.push_str("]}");
+            }
+        }
+    }
+    out.push_str("]}");
+    println!("{}", out);
     Ok(())
 }
 

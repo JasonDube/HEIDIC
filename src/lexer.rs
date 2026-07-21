@@ -72,6 +72,8 @@ pub enum Token {
     // Attributes
     #[token("@hot")]
     Hot,
+    #[token("@entity")]
+    EntityAttr,
     #[token("@")]
     At,
     

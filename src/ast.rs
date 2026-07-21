@@ -120,6 +120,7 @@ pub struct FunctionDef {
     pub return_type: Type,
     pub body: Vec<Statement>,
     pub cuda_kernel: Option<String>,  // Some(kernel_name) if marked with @[launch(kernel = name)]
+    pub is_entity: bool,              // marked @entity — bindable to a specific entity in the editor
 }
 
 #[derive(Debug, Clone)]
