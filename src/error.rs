@@ -33,11 +33,21 @@ impl ErrorReporter {
     pub fn new(file_path: &str) -> anyhow::Result<Self> {
         let source = fs::read_to_string(file_path)?;
         let source_lines: Vec<String> = source.lines().map(|s| s.to_string()).collect();
-        
+
         Ok(Self {
             file_path: file_path.to_string(),
             source_lines,
         })
+    }
+
+    /// Build a reporter from already-loaded source (e.g. after `include`
+    /// expansion), so reported line numbers match the source actually compiled
+    /// rather than the raw entry file on disk.
+    pub fn from_source(file_path: &str, source: &str) -> Self {
+        Self {
+            file_path: file_path.to_string(),
+            source_lines: source.lines().map(|s| s.to_string()).collect(),
+        }
     }
     
     pub fn report_error(&self, location: SourceLocation, message: &str, suggestion: Option<&str>) {

@@ -8,6 +8,7 @@ mod ast;
 mod type_checker;
 mod codegen;
 mod error;
+mod preprocess;
 
 use lexer::Lexer;
 use parser::Parser;
@@ -52,16 +53,18 @@ fn main() -> Result<()> {
 }
 
 fn compile_file(file_path: &str) -> Result<()> {
-    let source = fs::read_to_string(file_path)
-        .with_context(|| format!("Failed to read file: {}", file_path))?;
-    
+    // Expand `include` directives into one combined source (no includes => the
+    // file unchanged). Everything downstream compiles this as a single program.
+    let source = preprocess::preprocess(file_path)
+        .with_context(|| format!("Failed to preprocess: {}", file_path))?;
+
     // Lexical analysis
     let mut lexer = Lexer::new(&source);
     let tokens = lexer.tokenize()?;
-    
-    // Initialize error reporter (shared between parser and type checker)
-    let error_reporter = ErrorReporter::new(file_path)
-        .with_context(|| format!("Failed to initialize error reporter for: {}", file_path))?;
+
+    // Initialize error reporter (shared between parser and type checker). Uses the
+    // preprocessed source so reported line numbers match what was compiled.
+    let error_reporter = ErrorReporter::from_source(file_path, &source);
     
     // Parsing with error reporting
     let mut parser = Parser::new(tokens);
