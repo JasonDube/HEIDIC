@@ -22,21 +22,28 @@ fn main() -> Result<()> {
     if args.len() < 2 {
         eprintln!("Usage: heidic_v2 <command> [args...]");
         eprintln!("Commands:");
-        eprintln!("  compile <file>  - Compile a HEIDIC v2 source file");
+        eprintln!("  compile <file> [--script]  - Compile a HEIDIC v2 source file");
+        eprintln!("                               --script: entity-script mode (minimal C++,");
+        eprintln!("                               extern \"C\" @entity fns, self_* API prelude)");
         eprintln!("  run <file>      - Compile and run a HEIDIC v2 source file");
         eprintln!("  symbols <file>  - List @entity functions as JSON (for the editor)");
         return Ok(());
     }
-    
+
     let command = &args[1];
-    
+
     match command.as_str() {
         "compile" => {
             if args.len() < 3 {
-                anyhow::bail!("Usage: heidic_v2 compile <file>");
+                anyhow::bail!("Usage: heidic_v2 compile <file> [--script]");
             }
             let file_path = &args[2];
-            compile_file(file_path)?;
+            let script_mode = args.iter().any(|a| a == "--script");
+            if script_mode {
+                compile_script_file(file_path)?;
+            } else {
+                compile_file(file_path)?;
+            }
         }
         "run" => {
             if args.len() < 3 {
@@ -56,6 +63,60 @@ fn main() -> Result<()> {
         }
     }
     
+    Ok(())
+}
+
+/// The entity-script API prelude, auto-injected in --script mode so @entity
+/// functions can act on the entity they're bound to without declaring anything.
+/// "self" is implicit: the engine sets the current entity before each call, and
+/// these functions operate on it. Implemented engine-side in
+/// EDEN_GAME_WORK/src/Entity/EntityScriptAPI.cpp — keep the two in sync.
+const ENTITY_SCRIPT_PRELUDE: &str = "\
+extern fn self_translate(dx: f32, dy: f32, dz: f32): void;
+extern fn self_set_position(x: f32, y: f32, z: f32): void;
+extern fn self_get_x(): f32;
+extern fn self_get_y(): f32;
+extern fn self_get_z(): f32;
+extern fn self_rotate_y(degrees: f32): void;
+extern fn self_set_rotation(rx: f32, ry: f32, rz: f32): void;
+";
+
+/// Entity-script mode: compile a level script (@entity functions) to a minimal
+/// C++ translation unit suitable for building into a shared library — no engine
+/// stdlib includes, no main(), @entity functions exported with extern "C".
+fn compile_script_file(file_path: &str) -> Result<()> {
+    let user_source = preprocess::preprocess(file_path)
+        .with_context(|| format!("Failed to preprocess: {}", file_path))?;
+    let source = format!("{}{}", ENTITY_SCRIPT_PRELUDE, user_source);
+
+    let mut lexer = Lexer::new(&source);
+    let tokens = lexer.tokenize()?;
+
+    let error_reporter = ErrorReporter::from_source(file_path, &source);
+
+    let mut parser = Parser::new(tokens);
+    parser.set_error_reporter(error_reporter.clone());
+    let ast = parser.parse()?;
+
+    let mut type_checker = TypeChecker::new();
+    type_checker.set_error_reporter(error_reporter);
+    type_checker.check(&ast)?;
+
+    let mut codegen = CodeGenerator::new();
+    codegen.set_script_mode(true);
+    let cpp_code = codegen.generate(&ast)?;
+
+    let source_path = Path::new(file_path);
+    let source_dir = source_path.parent().unwrap_or(Path::new("."));
+    let stem = source_path.file_stem().and_then(|s| s.to_str()).unwrap_or("script");
+    let output_path = source_dir.join(format!("{}.cpp", stem));
+
+    fs::write(&output_path, cpp_code)
+        .with_context(|| format!("Failed to write output file: {}", output_path.display()))?;
+
+    println!("Compiled {} to {} (entity-script mode)", file_path, output_path.display());
+    println!("Build shared library with: g++ -std=c++17 -O2 -fPIC -shared {} -o {}.so",
+             output_path.display(), stem);
     Ok(())
 }
 

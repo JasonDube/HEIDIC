@@ -13,6 +13,7 @@ pub struct CodeGenerator {
     cuda_functions: Vec<FunctionDef>,  // Store functions with @[launch] attribute
     cuda_components: Vec<ComponentDef>,  // Store components with @[cuda] attribute
     defer_counter: usize,  // Counter for generating unique defer variable names
+    script_mode: bool,  // Entity-script mode: minimal includes, extern "C" @entity fns, no main
 }
 
 impl CodeGenerator {
@@ -28,8 +29,11 @@ impl CodeGenerator {
             cuda_functions: Vec::new(),
             cuda_components: Vec::new(),
             defer_counter: 0,
+            script_mode: false,
         }
     }
+
+    pub fn set_script_mode(&mut self, on: bool) { self.script_mode = on; }
     
     pub fn generate(&mut self, program: &Program) -> Result<String> {
         let mut output = String::new();
@@ -80,17 +84,25 @@ impl CodeGenerator {
         }
         output.push_str("\n");
         
-        // Include EDEN standard library (Vulkan, GLFW, GLM math, ImGui)
-        output.push_str("// EDEN ENGINE Standard Library\n");
-        output.push_str("#include \"stdlib/vulkan.h\"\n");
-        output.push_str("#include \"stdlib/glfw.h\"\n");
-        output.push_str("#include \"stdlib/math.h\"\n");
-        output.push_str("#include \"stdlib/imgui.h\"\n");
-        // Include entity storage if we have hot components
-        if !self.hot_components.is_empty() {
-            output.push_str("#include \"stdlib/entity_storage.h\"\n");
+        if self.script_mode {
+            // Entity-script mode: NO engine stdlib. The script only talks to the
+            // engine through the extern "C" self_* API (resolved at dlopen time),
+            // so the translation unit stays self-contained and builds into a
+            // shared library with plain g++ — no include paths, no Vulkan.
+            output.push_str("// Entity script (HEIDIC --script mode) — engine API resolved at load time\n\n");
+        } else {
+            // Include EDEN standard library (Vulkan, GLFW, GLM math, ImGui)
+            output.push_str("// EDEN ENGINE Standard Library\n");
+            output.push_str("#include \"stdlib/vulkan.h\"\n");
+            output.push_str("#include \"stdlib/glfw.h\"\n");
+            output.push_str("#include \"stdlib/math.h\"\n");
+            output.push_str("#include \"stdlib/imgui.h\"\n");
+            // Include entity storage if we have hot components
+            if !self.hot_components.is_empty() {
+                output.push_str("#include \"stdlib/entity_storage.h\"\n");
+            }
+            output.push_str("\n");
         }
-        output.push_str("\n");
         
         // Defer statement support (RAII helper)
         output.push_str("// Defer statement support\n");
@@ -466,6 +478,11 @@ impl CodeGenerator {
                     } else {
                         self.type_to_cpp(&f.return_type)
                     };
+                    // In script mode, @entity functions are the shared library's
+                    // exports — extern "C" keeps their names unmangled for dlsym.
+                    if self.script_mode && f.is_entity {
+                        output.push_str("extern \"C\" ");
+                    }
                     output.push_str(&format!("{} {}(", return_type, func_name));
                     for (i, param) in f.params.iter().enumerate() {
                         if i > 0 {
@@ -922,8 +939,9 @@ impl CodeGenerator {
             output.push_str("\n");
         }
         
-        // Add C++ main wrapper if HEIDIC main exists
-        if has_main {
+        // Add C++ main wrapper if HEIDIC main exists (never in script mode — a
+        // shared library of entity functions has no entry point)
+        if has_main && !self.script_mode {
             output.push_str("int main(int argc, char* argv[]) {\n");
             // Load hot-reloadable systems at startup
             if !self.hot_systems.is_empty() {
@@ -1821,7 +1839,11 @@ impl CodeGenerator {
         } else {
             self.type_to_cpp(&f.return_type)
         };
-        
+
+        // Script mode: @entity functions are dlsym'd by name — extern "C".
+        if self.script_mode && f.is_entity {
+            output.push_str("extern \"C\" ");
+        }
         output.push_str(&format!("{} {}(", return_type, func_name));
         
         // Parameters
