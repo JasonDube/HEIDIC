@@ -83,6 +83,8 @@ extern fn self_play_anim(name: string): void;
 extern fn self_dist_to_player(): f32;
 extern fn self_face_player(): void;
 extern fn self_move_toward_player(step: f32): void;
+extern fn self_move_forward(dist: f32): void;
+extern fn self_move_right(dist: f32): void;
 extern fn self_ground_y(): f32;
 extern fn self_snap_to_ground(): void;
 extern fn input_move_x(): f32;
