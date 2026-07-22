@@ -85,6 +85,12 @@ extern fn self_face_player(): void;
 extern fn self_move_toward_player(step: f32): void;
 extern fn self_ground_y(): f32;
 extern fn self_snap_to_ground(): void;
+extern fn input_move_x(): f32;
+extern fn input_move_z(): f32;
+extern fn input_jump(): f32;
+extern fn input_run(): f32;
+extern fn mouse_dx(): f32;
+extern fn mouse_dy(): f32;
 ";
 
 /// Entity-script mode: compile a level script (@entity functions) to a minimal
