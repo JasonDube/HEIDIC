@@ -22,6 +22,7 @@ CATS = [
     ("My object", "Reading and changing the object an action belongs to."),
     ("Events", "Things that happen to an object from outside - being hit, running into a wall - and the other object, you (Part 3)."),
     ("Keys, mouse and player", "What the person playing does - keys, mouse buttons, clicking on things - and where they are (Part 4)."),
+    ("Sound", "Playing the sounds declared with sound: once, from an object, over and over (Part 5)."),
     ("Cells", "Places: loading a cell."),
     ("Time", "How long a frame took, how long Play has run."),
     ("Maths", "Numbers, operators and maths functions."),
@@ -594,6 +595,32 @@ w("Keys, mouse and player", "distance", "distance(A, B)",
   remarks=["A or B missing at that moment (no you here) stops the task with a red line."],
   see=["player", "you", "my", "click"], status=BUILT)
 
+# ---------------------------------------------------------------- Sound (Part 5)
+w("Sound", "play_sound", "play_sound(NAME);   play_sound(NAME, my);   play_sound(NAME, my, 50);",
+  "Play a sound once: heard everywhere, or coming from an object. Volume 0-100.",
+  "Plays a sound declared with `sound` once, and the script carries on at once. With `my`, `you` or `player` after the name, it comes from where that object is: loud close by, quiet far away, left or right ear by where it is. Without one, it's heard the same everywhere. A number last is the volume, 0 to 100 (up to 200 allowed).",
+  """sound gunshot = "gunshot.wav";
+
+on key mouse_left {
+    play_sound(gunshot, 50);    // half volume, heard everywhere
+}""",
+  remarks=["Each call is a new copy: shots overlap. Up to 32 at once.", "Full loudness within 10 feet, silent at 300.", "The sound stays where it started, even if the object moves on."],
+  see=["sound", "loop_sound", "stop_sound"], status=BUILT)
+w("Sound", "loop_sound", "loop_sound(NAME, my);",
+  "Play a sound over and over, until stopped.",
+  "For fire, wind, machines and music. From an object (`my`, `you`, `player`) or, with no object, everywhere (music). Takes a volume last, like play_sound. Ends by itself when its object is removed or Play ends.",
+  """action campfire() {
+    loop_sound(crackle, my);
+    while true { wait(1); }
+}""",
+  remarks=["One loop of each sound per object: calling it again changes nothing."],
+  see=["stop_sound", "play_sound"], status=BUILT)
+w("Sound", "stop_sound", "stop_sound(NAME, my);",
+  "Stop a loop.",
+  "Stops the loop of that sound on that object (or the one with no object). Stopping one that isn't playing does nothing.",
+  """stop_sound(crackle, my);   // the fire goes out""",
+  see=["loop_sound"], status=BUILT)
+
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [
     ("stop", "stop(OBJECT);", "Ends every task an object has.", "GameStudio's `proc_kill`."),
@@ -620,7 +647,7 @@ for x in W:
 C = ["# HEIDIC manual - contents and glossary", "",
      "Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.",
      "New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.", "",
-     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md)", ""]
+     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md)", ""]
 for cat, about in CATS:
     items = [x for x in W if x["cat"] == cat]
     if not items: continue

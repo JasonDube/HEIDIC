@@ -1,6 +1,6 @@
 # HEIDIC Manual, Part 4: Keys, the mouse and the player
 
-[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md)
+[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 5: Sound](05_sound.md)
 
 > Status (Dec 14 2026): **built** in LIME (step 4): `key.NAME`, `on key NAME`, `on click`, `mouse.move_x/move_y`, `player`, `distance`, and the checks in section 8. Demo: open HeidicDemo's `cells/gun.cell` and press F8 (the script is `scripts/gun.hd`). There the gun is a small box by the start with `on key mouse_left` in its action, so it fires only in that cell; a game's gun goes in `main`, as in section 7.
 
@@ -151,12 +151,12 @@ GameStudio's player action moved the camera, read the keys for walking, and fire
 
 ```
 model bullet = "bullet.glb";
-sound bullet_wav = "bullet.wav";
+sound gunshot = "gunshot.wav";
 
 fn main(): void {
     on key mouse_left {                                       // once per click
         create(bullet, player.x, player.y + 5, player.z, bullet_fly);
-        play(bullet_wav);
+        play_sound(gunshot, 50);                              // Part 5
     }
 }
 
@@ -175,7 +175,7 @@ action bullet_fly() {
 ```
 
 - **Gone from the original:** the camera code, the `key_w - key_s` walking, the floor trace, `while (mouse_left == 1) {wait (1);}` (the "wait for the button to come up" loop: `on key` already runs once per click), and the first-frames `passable` trick (a bullet never hits the player who fired it).
-- **`play(bullet_wav)`** is a word from the sound part, not this one; until it's built, the gun fires without a sound.
+- **`play_sound(gunshot, 50)`** is a word from Part 5 (sound), not this one.
 - **With Part 3's guard** (`on hit` reading `hit.y`), this is the whole damage tutorial: walk up, aim at a guard, click, and it says where it was hit.
 
 ---
