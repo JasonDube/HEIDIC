@@ -2,7 +2,7 @@
 
 [Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md)
 
-> Status (Dec 13 2026): **built** in LIME (step 3): `on hit`, `on blocked`, `stop on`, `you`, `hit.x/y/z`, `move`, `create`, `my.passable`, and the checks in section 9. Demo: open HeidicDemo's `cells/turret.cell` and press F8 (the script is `scripts/turret.hd`).
+> Status (Dec 13 2026): **built** in LIME (step 3): `on hit`, `on blocked`, `stop on`, `you`, `hit.x/y/z`, `move`, `create`, `my.passable`, and the checks in section 9. Demos: open HeidicDemo's `cells/turret.cell` and press F8 (the script is `scripts/turret.hd`); and `cells/pickup.cell` (`scripts/pickup.hd`): walk through the coins and up to the post.
 
 An action runs its own code: it turns, it waits, it walks. An **event** is something that happens *to* it from outside: a bullet hits it, or it walks into a wall. In GameStudio you switched each kind of event on with an `enable_` flag and named one function to run for all of them (`my.event = compute_shot_pos;`). In HEIDIC you write what should happen right inside the action, in an **`on` block**.
 
@@ -82,10 +82,24 @@ on hit {
 |---|---|---|
 | `on hit` | something moving runs into me, or I move into something | the other object |
 | `on blocked` | I move into the cell itself: the floor, a wall, the terrain | nothing (there's no other object) |
+| `on hit` | the player walks into me (or through me, if I'm passable) | the player |
 
 - **Only `move` makes hits.** An object moved by setting `my.x` directly jumps there without touching anything on the way, as in GameStudio. Use `move` when it should collide.
 - **Both sides get `hit`.** When the bullet runs into the guard, the bullet's `on hit` runs (you = the guard), and the guard's `on hit` runs (you = the bullet).
-- **Later parts add more:** being clicked, being seen by another object, a key pressed, the player walking into something. They're all `on` blocks the same way.
+- **The player counts too.** Walking into an object with an action gives it `on hit`, with `you` as the player (`you.x/y/z` = where the player stands). A solid object stops the player and that counts as touching; a passable one (`my.passable = true;`) is walked through, which makes a pickup:
+
+```
+action pickup_coin() {
+    my.passable = true;       // walked through, not bumped into
+    on hit {
+        coins_picked += 1;
+        remove(my);
+    }
+}
+```
+
+  Once per touch: walk away and back for the next one. A script can read the player but can't move or remove it yet.
+- **Later parts add more:** being clicked, being seen by another object, a key pressed. They're all `on` blocks the same way.
 
 **How step 3 decides, in LIME:**
 - **A thing or the cell?** An object with an action, or one made by `create`, is a *thing*: running into it is `hit`. Every other object (the floor, walls, rocks, anything with no action) is part of the *cell*: running into it is `blocked`.
@@ -113,7 +127,7 @@ action bullet_fly() {
 ```
 
 - **It returns how far it got**, in feet. Less than asked means something was in the way.
-- **`my.passable = true;`** makes an object others move straight through: no hits. (Ghosts, triggers, the bullet's own trail.)
+- **`my.passable = true;`** makes an object others move straight through: no hits. The player walks through it too, and that still gives it `on hit` (a pickup). (Ghosts, triggers, coins.)
 - **An object never hits the object that created it**, so a bullet doesn't hit the gun on its first frame. (GameStudio's bullet skipped collisions for its first frame to get the same effect.)
 
 ### `create(MODEL, x, y, z, ACTION);`

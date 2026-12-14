@@ -12,6 +12,7 @@ Happens when an object moved with `move` touches another object. Both get it: ea
 
 - Only move makes hits: setting my.x jumps without touching anything.
 - An object never hits the object that created it.
+- The player walking into an object with an action also gives it hit, with you = the player (a coin to pick up).
 
 ## Example
 
@@ -23,7 +24,7 @@ on hit {
 
 ## See also
 
-[on](on.md) · [hit.x hit.y hit.z](hit_xyz.md) · [move](move.md) · [you](you.md)
+[on](on.md) · [hit.x hit.y hit.z](hit_xyz.md) · [move](move.md) · [you](you.md) · [my.passable](my_passable.md)
 
 ---
 [Contents](../00_contents.md)

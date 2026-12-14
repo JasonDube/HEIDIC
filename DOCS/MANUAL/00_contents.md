@@ -84,7 +84,7 @@ Things that happen to an object from outside - being hit, running into a wall - 
 | [**hit.x hit.y hit.z**](reference/hit_xyz.md) | `hit.x  hit.y  hit.z` | Where the hit happened, in feet. |
 | [**stop on**](reference/stop_on.md) | `stop on EVENT;` | Switch my on block for EVENT off. |
 | [**move**](reference/move.md) | `move(forward, sideways, up)` | Move my object, stopping at whatever is in the way; returns the feet moved. |
-| [**my.passable**](reference/my_passable.md) | `my.passable = true;` | Others move straight through me, with no hit. |
+| [**my.passable**](reference/my_passable.md) | `my.passable = true;` | Others move straight through me, with no hit. The player walks through me too. |
 | [**create**](reference/create.md) | `create(MODEL, x, y, z, ACTION);` | Make an object during Play and start its action. |
 
 ## Cells

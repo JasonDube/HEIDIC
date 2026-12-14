@@ -11,6 +11,7 @@ Inside an `on` block, `you` is the other object. In an action started by `create
 ## Remarks
 
 - Anywhere else, using you is a mistake, shown in red.
+- When the player walks into me, you is the player: you.x, you.y, you.z are where it stands. A script can't move or remove the player yet.
 
 ## Example
 

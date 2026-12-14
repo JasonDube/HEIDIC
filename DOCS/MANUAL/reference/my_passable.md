@@ -6,7 +6,7 @@
 my.passable = true;
 ```
 
-For ghosts, trigger zones, effects. `false` (the start) means solid.
+For ghosts, trigger zones, effects. `false` (the start) means solid. A passable object with an action still gets `on hit` when the player walks through it: that's a pickup.
 
 ## Example
 

@@ -478,8 +478,9 @@ w("Events", "hit", "on hit { ... }",
   """on hit {
     remove(you);    // the bullet is used up
 }""",
-  remarks=["Only move makes hits: setting my.x jumps without touching anything.", "An object never hits the object that created it."],
-  see=["on", "hit.x hit.y hit.z", "move", "you"], status=BUILT)
+  remarks=["Only move makes hits: setting my.x jumps without touching anything.", "An object never hits the object that created it.",
+           "The player walking into an object with an action also gives it hit, with you = the player (a coin to pick up)."],
+  see=["on", "hit.x hit.y hit.z", "move", "you", "my.passable"], status=BUILT)
 w("Events", "blocked", "on blocked { ... }",
   "I ran into the cell itself: the floor, a wall, the terrain.",
   "Happens when `move` stops my object at part of the cell rather than at another object. There's no `you`.",
@@ -494,7 +495,8 @@ w("Events", "you", "you.NAME",
     my.health -= you.damage;
     remove(you);
 }""",
-  remarks=["Anywhere else, using you is a mistake, shown in red."],
+  remarks=["Anywhere else, using you is a mistake, shown in red.",
+           "When the player walks into me, you is the player: you.x, you.y, you.z are where it stands. A script can't move or remove the player yet."],
   see=["my", "on", "create"], status=BUILT)
 w("Events", "hit.x hit.y hit.z", "hit.x  hit.y  hit.z",
   "Where the hit happened, in feet.",
@@ -524,8 +526,8 @@ w("Events", "move", "move(forward, sideways, up)",
   remarks=["Objects with my.passable = true are moved through, with no hit."],
   see=["hit", "blocked", "my.passable"], status=BUILT)
 w("Events", "my.passable", "my.passable = true;",
-  "Others move straight through me, with no hit.",
-  "For ghosts, trigger zones, effects. `false` (the start) means solid.",
+  "Others move straight through me, with no hit. The player walks through me too.",
+  "For ghosts, trigger zones, effects. `false` (the start) means solid. A passable object with an action still gets `on hit` when the player walks through it: that's a pickup.",
   """action ghost() {
     my.passable = true;
 }""",
