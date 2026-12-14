@@ -21,6 +21,7 @@ CATS = [
     ("Waiting and tasks", "The scheduler: how hundreds of actions run side by side, one frame at a time."),
     ("My object", "Reading and changing the object an action belongs to."),
     ("Events", "Things that happen to an object from outside - being hit, running into a wall - and the other object, you (Part 3)."),
+    ("Keys, mouse and player", "What the person playing does - keys, mouse buttons, clicking on things - and where they are (Part 4)."),
     ("Cells", "Places: loading a cell."),
     ("Time", "How long a frame took, how long Play has run."),
     ("Maths", "Numbers, operators and maths functions."),
@@ -539,6 +540,60 @@ w("Events", "create", "create(MODEL, x, y, z, ACTION);",
   remarks=["Created objects belong to Play only: when Play ends they're gone.", "A created object never hits its creator."],
   see=["model", "you", "move"], status=BUILT)
 
+# ---------------------------------------------------------------- Keys, mouse and player (Part 4)
+w("Keys, mouse and player", "key.", "key.NAME",
+  "True (1) while that key or mouse button is held.",
+  "Reads a key right now: `true` while it's held, `false` when it isn't. Read it in a loop with `wait(1)` for things that go on while a key is down. "
+  "The names: `a`-`z`, `n0`-`n9` (the number keys), `space` `enter` `tab` `backspace` `shift` `ctrl` `alt`, `up` `down` `left` `right`, `f1`-`f12` (not F8), `mouse_left` `mouse_right` `mouse_middle`.",
+  """while true {
+    if key.up { my.y += 4 * dt; }    // rises while the up arrow is held
+    wait(1);
+}""",
+  remarks=["Two keys as a number: (key.i - key.k) is 1, 0 or -1.", "The walk's keys (W A S D, Space, Shift, F) can be read too.", "Esc and F8 belong to LIME."],
+  see=["on key", "mouse.move_x mouse.move_y"], status=BUILT, file="key")
+w("Keys, mouse and player", "on key", "on key NAME { ... }",
+  "Runs once each time that key (or mouse button) goes down.",
+  "An `on` block for a key: holding the key doesn't repeat it. In an action, every object with that action reacts; in `main`, the block lasts all game.",
+  """fn main(): void {
+    on key mouse_left {
+        create(bullet, player.x, player.y + 5, player.z, bullet_fly);
+    }
+}""",
+  remarks=["stop on key NAME; switches it off.", "To react only on the object being looked at, use on click."],
+  see=["key.", "click", "on", "stop on"], status=BUILT, file="on_key")
+w("Keys, mouse and player", "click", "on click { ... }",
+  "The player clicked on my object.",
+  "Runs when the left mouse button is pressed while the dot in the middle of the screen is on my object's box (the nearest one, if several are in line). Inside, `you` is the player and `hit.x/y/z` is the spot clicked, in feet.",
+  """action door() {
+    on click { my.pan += 90; }
+    while true { wait(1); }
+}""",
+  remarks=["Only in an action: it needs an object to click on.", "Any distance counts; check you.x / you.z to need the player close."],
+  see=["on", "you", "hit.x hit.y hit.z", "player"], status=BUILT)
+w("Keys, mouse and player", "mouse.move_x mouse.move_y", "mouse.move_x   mouse.move_y",
+  "How far the mouse moved this frame, in screen dots.",
+  "Sideways (`move_x`, right is +) and up and down (`move_y`, down is +). In Play the mouse still turns the view as well.",
+  """if key.mouse_right {
+    my.pan -= mouse.move_x * 0.2;    // steer with the mouse while the right button is held
+}""",
+  see=["key."], status=BUILT, file="mouse_move")
+w("Keys, mouse and player", "player", "player.x  player.y  player.z  player.pan  player.tilt",
+  "The person playing: where they stand and which way they look.",
+  "Where the player's feet are (in feet) and which way they face (`pan`) and look up or down (`tilt`), in degrees. The eyes are 5½ feet above the feet. Works anywhere while Play is on, in `main` too.",
+  """my.pan = player.pan;     // a bullet flies where the player looks
+my.tilt = player.tilt;""",
+  remarks=["Read-only in this part: setting player.x is a mistake, shown in red.", "When the player walks into an object, you in its on hit is the player."],
+  see=["you", "create"], status=BUILT)
+
+w("Keys, mouse and player", "distance", "distance(A, B)",
+  "How far apart two of my, you and player are, in feet. Either order: the same number.",
+  "The straight-line distance (x, y and z together) between two of `my`, `you` and `player`, in feet. `distance(you, my)` and `distance(my, you)` are the same. It measures from each object's middle point, and from where the player's feet are.",
+  """on click {
+    if distance(you, my) < 8 { my.pan += 90; }   // opens only from within 8 feet
+}""",
+  remarks=["A or B missing at that moment (no you here) stops the task with a red line."],
+  see=["player", "you", "my", "click"], status=BUILT)
+
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [
     ("stop", "stop(OBJECT);", "Ends every task an object has.", "GameStudio's `proc_kill`."),
@@ -565,7 +620,7 @@ for x in W:
 C = ["# HEIDIC manual - contents and glossary", "",
      "Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.",
      "New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.", "",
-     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md)", ""]
+     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md)", ""]
 for cat, about in CATS:
     items = [x for x in W if x["cat"] == cat]
     if not items: continue

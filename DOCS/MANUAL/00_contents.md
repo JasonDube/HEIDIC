@@ -3,7 +3,7 @@
 Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.
 New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.
 
-**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md)
+**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md)
 
 ## Program structure
 
@@ -87,6 +87,19 @@ Things that happen to an object from outside - being hit, running into a wall - 
 | [**my.passable**](reference/my_passable.md) | `my.passable = true;` | Others move straight through me, with no hit. The player walks through me too. |
 | [**create**](reference/create.md) | `create(MODEL, x, y, z, ACTION);` | Make an object during Play and start its action. |
 
+## Keys, mouse and player
+
+What the person playing does - keys, mouse buttons, clicking on things - and where they are (Part 4).
+
+| Word | Written | What it means |
+|---|---|---|
+| [**key.**](reference/key.md) | `key.NAME` | True (1) while that key or mouse button is held. |
+| [**on key**](reference/on_key.md) | `on key NAME { ... }` | Runs once each time that key (or mouse button) goes down. |
+| [**click**](reference/click.md) | `on click { ... }` | The player clicked on my object. |
+| [**mouse.move_x mouse.move_y**](reference/mouse_move.md) | `mouse.move_x   mouse.move_y` | How far the mouse moved this frame, in screen dots. |
+| [**player**](reference/player.md) | `player.x  player.y  player.z  player.pan  player.tilt` | The person playing: where they stand and which way they look. |
+| [**distance**](reference/distance.md) | `distance(A, B)` | How far apart two of my, you and player are, in feet. Either order: the same number. |
+
 ## Cells
 
 Places: loading a cell.
@@ -135,5 +148,5 @@ Words in the design that aren't built yet.
 
 ## A-Z
 
-[abs sqrt floor](reference/abs_sqrt_floor.md) · [action](reference/action.md) · [assignment](reference/assignment.md) · [Attributes > Action](reference/attributes_action.md) · [blocked](reference/blocked.md) · [break](reference/break.md) · [calling a function](reference/call.md) · [comments](reference/comments.md) · [create](reference/create.md) · [dt](reference/dt.md) · [fn](reference/fn.md) · [hit](reference/hit.md) · [hit.x hit.y hit.z](reference/hit_xyz.md) · [if](reference/if.md) · [image](reference/image.md) · [let](reference/let.md) · [load_cell](reference/load_cell.md) · [main](reference/main.md) · [main.hd](reference/main_hd.md) · [min max clamp](reference/min_max_clamp.md) · [model](reference/model.md) · [move](reference/move.md) · [my](reference/my.md) · [my.ambient](reference/my_ambient.md) · [my.pan my.tilt my.roll](reference/my_angles.md) · [my.passable](reference/my_passable.md) · [my.scale](reference/my_scale.md) · [my.visible](reference/my_visible.md) · [my.x my.y my.z](reference/my_xyz.md) · [on](reference/on.md) · [only_one](reference/only_one.md) · [operators](reference/operators.md) · [print](reference/print.md) · [random](reference/random.md) · [remove](reference/remove.md) · [return](reference/return.md) · [script node](reference/script_node.md) · [sin cos atan2](reference/sin_cos_atan2.md) · [sound](reference/sound.md) · [stop](reference/stop.md) · [stop on](reference/stop_on.md) · [task](reference/task.md) · [time](reference/time.md) · [true false](reference/true_false.md) · [var](reference/var.md) · [var my.](reference/var_my.md) · [wait](reference/wait.md) · [wait_late](reference/wait_late.md) · [wait_seconds](reference/wait_seconds.md) · [while](reference/while.md) · [you](reference/you.md)
+[abs sqrt floor](reference/abs_sqrt_floor.md) · [action](reference/action.md) · [assignment](reference/assignment.md) · [Attributes > Action](reference/attributes_action.md) · [blocked](reference/blocked.md) · [break](reference/break.md) · [calling a function](reference/call.md) · [click](reference/click.md) · [comments](reference/comments.md) · [create](reference/create.md) · [distance](reference/distance.md) · [dt](reference/dt.md) · [fn](reference/fn.md) · [hit](reference/hit.md) · [hit.x hit.y hit.z](reference/hit_xyz.md) · [if](reference/if.md) · [image](reference/image.md) · [key.](reference/key.md) · [let](reference/let.md) · [load_cell](reference/load_cell.md) · [main](reference/main.md) · [main.hd](reference/main_hd.md) · [min max clamp](reference/min_max_clamp.md) · [model](reference/model.md) · [mouse.move_x mouse.move_y](reference/mouse_move.md) · [move](reference/move.md) · [my](reference/my.md) · [my.ambient](reference/my_ambient.md) · [my.pan my.tilt my.roll](reference/my_angles.md) · [my.passable](reference/my_passable.md) · [my.scale](reference/my_scale.md) · [my.visible](reference/my_visible.md) · [my.x my.y my.z](reference/my_xyz.md) · [on](reference/on.md) · [on key](reference/on_key.md) · [only_one](reference/only_one.md) · [operators](reference/operators.md) · [player](reference/player.md) · [print](reference/print.md) · [random](reference/random.md) · [remove](reference/remove.md) · [return](reference/return.md) · [script node](reference/script_node.md) · [sin cos atan2](reference/sin_cos_atan2.md) · [sound](reference/sound.md) · [stop](reference/stop.md) · [stop on](reference/stop_on.md) · [task](reference/task.md) · [time](reference/time.md) · [true false](reference/true_false.md) · [var](reference/var.md) · [var my.](reference/var_my.md) · [wait](reference/wait.md) · [wait_late](reference/wait_late.md) · [wait_seconds](reference/wait_seconds.md) · [while](reference/while.md) · [you](reference/you.md)
 
