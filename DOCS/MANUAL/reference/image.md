@@ -1,12 +1,12 @@
 # image
 
-**Declarations** · Planned (not built yet)
+**Declarations** · Built (step 1, Dec 13 2026)
 
 ```
 image NAME = "file.png";
 ```
 
-Declares a picture the game uses (crosshair, panel, icon). Only the file name: Nitro finds it in the project's `images/` folder (or the project folder). Loaded before Play starts, and it's on the finished game's packing list.
+Declares a picture the game uses (crosshair, panel, icon). Only the file name: Nitro finds it in the project's `images/` folder (or the project folder). It's on the finished game's packing list. (Built now: found by name and checked. Loading it and using it come with the words that need it: playing sounds, drawing pictures, `create`.)
 
 ## Remarks
 

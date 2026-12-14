@@ -1,6 +1,6 @@
 # var my.
 
-**Declarations** · Planned (not built yet)
+**Declarations** · Built (step 1, Dec 13 2026)
 
 ```
 var my.NAME = VALUE;

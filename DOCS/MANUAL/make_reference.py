@@ -150,7 +150,7 @@ w("Program structure", "let", "let NAME = VALUE;",
 }""",
   remarks=["`let n;` with no value starts at 0.",
            "A type is allowed and ignored for now: `let speed: f32 = 5.0;`.",
-           "`var` is accepted as another spelling of `let` in step 1; from step 2, `var` is only for globals at the top of a file.",
+           "`var` is only for the top of a file (a global); inside a function, `let` makes a local.",
            "A local made inside `{ }` is known only inside them."],
   see=["assignment", "my"])
 
@@ -200,7 +200,7 @@ action coin() {
     remove(my);
 }""",
   remarks=["Only at the top of a file; inside a function, use `let`.", "A local can't have a global's name."],
-  see=["var my.", "let"], status=PLANNED)
+  see=["var my.", "let"], status=BUILT)
 w("Declarations", "var my.", "var my.NAME = VALUE;",
   "A value every object has its own copy of.",
   "Replaces GameStudio's `define NAME skill1`. Every object gets its own copy, starting at the declared value. Using a `my.` value that was never declared is a mistake, shown in red with a \"did you mean\" guess.",
@@ -211,13 +211,13 @@ action enemy() {
     remove(my);
 }""",
   remarks=["Built-in values (x y z pan tilt roll scale ambient visible) can't be declared again."],
-  see=["var", "my"], status=PLANNED, file="var_my")
+  see=["var", "my"], status=BUILT, file="var_my")
 for nm, ext, folder, what in [("sound", "wav", "sounds/", "a sound the game uses"), ("image", "png", "images/", "a picture the game uses (crosshair, panel, icon)"), ("model", "glb", "models/", "a model the script creates during play (bullets, effects)")]:
     w("Declarations", nm, nm + ' NAME = "file.' + ext + '";',
-      what[0].upper() + what[1:] + ", loaded before Play.",
-      "Declares " + what + ". Only the file name: Nitro finds it in the project's `" + folder + "` folder (or the project folder). Loaded before Play starts, and it's on the finished game's packing list.",
+      what[0].upper() + what[1:] + ".",
+      "Declares " + what + ". Only the file name: Nitro finds it in the project's `" + folder + "` folder (or the project folder). It's on the finished game's packing list. (Built now: found by name and checked. Loading it and using it come with the words that need it: playing sounds, drawing pictures, `create`.)",
       nm + ' shot = "shot.' + ext + '";' if nm != "image" else 'image crosshair = "crosshair.png";',
-      remarks=["A missing file is a red line naming it; the game still runs."], see=["var"], status=PLANNED)
+      remarks=["A missing file is a red line naming it; the game still runs."], see=["var"], status=BUILT)
 
 # ---------------------------------------------------------------- Flow
 w("Flow", "while", "while CONDITION { ... }",

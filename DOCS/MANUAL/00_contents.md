@@ -30,11 +30,11 @@ What goes at the top of a file: globals, values on objects, files the game uses 
 
 | Word | Written | What it means |
 |---|---|---|
-| [**var**](reference/var.md) | `var NAME = VALUE;` | A global number, shared by the whole game. *(planned)* |
-| [**var my.**](reference/var_my.md) | `var my.NAME = VALUE;` | A value every object has its own copy of. *(planned)* |
-| [**sound**](reference/sound.md) | `sound NAME = "file.wav";` | A sound the game uses, loaded before Play. *(planned)* |
-| [**image**](reference/image.md) | `image NAME = "file.png";` | A picture the game uses (crosshair, panel, icon), loaded before Play. *(planned)* |
-| [**model**](reference/model.md) | `model NAME = "file.glb";` | A model the script creates during play (bullets, effects), loaded before Play. *(planned)* |
+| [**var**](reference/var.md) | `var NAME = VALUE;` | A global number, shared by the whole game. |
+| [**var my.**](reference/var_my.md) | `var my.NAME = VALUE;` | A value every object has its own copy of. |
+| [**sound**](reference/sound.md) | `sound NAME = "file.wav";` | A sound the game uses. |
+| [**image**](reference/image.md) | `image NAME = "file.png";` | A picture the game uses (crosshair, panel, icon). |
+| [**model**](reference/model.md) | `model NAME = "file.glb";` | A model the script creates during play (bullets, effects). |
 
 ## Flow
 

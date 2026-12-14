@@ -12,7 +12,7 @@ Makes a local value: a number that belongs to this one running copy of the funct
 
 - `let n;` with no value starts at 0.
 - A type is allowed and ignored for now: `let speed: f32 = 5.0;`.
-- `var` is accepted as another spelling of `let` in step 1; from step 2, `var` is only for globals at the top of a file.
+- `var` is only for the top of a file (a global); inside a function, `let` makes a local.
 - A local made inside `{ }` is known only inside them.
 
 ## Example

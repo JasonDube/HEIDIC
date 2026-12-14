@@ -2,7 +2,7 @@
 
 [Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md)
 
-> Status (Dec 13 2026): this is the design. It is not built yet. Each word will be marked as built once it works in LIME.
+> Status (Dec 13 2026): **built** in LIME (step 2): `var`, `var my.`, `sound`, `image`, `model`, and every check in section 7. Files declared with `sound`, `image` and `model` are found by name and checked now; loading and using them come with the parts that need them (playing sounds, drawing pictures, `create`). Demo: open HeidicDemo's `cells/coins.cell` and press F8.
 
 A GameStudio script starts with a long list before any code runs: globals, `define`s, sounds, bitmaps, strings, function prototypes. HEIDIC keeps the useful parts of that list and drops the parts that were only there because the old language needed them.
 
