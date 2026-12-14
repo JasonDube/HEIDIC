@@ -1,6 +1,6 @@
 # HEIDIC Manual, Part 3: Events and `you`
 
-[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 4: Keys, the mouse and the player](04_keys.md) · [Part 5: Sound](05_sound.md)
+[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 4: Keys, the mouse and the player](04_keys.md) · [Part 5: Sound](05_sound.md) · [Part 6: Animation](06_animation.md)
 
 > Status (Dec 13 2026): **built** in LIME (step 3): `on hit`, `on blocked`, `stop on`, `you`, `hit.x/y/z`, `move`, `create`, `my.passable`, and the checks in section 9. Demos: open HeidicDemo's `cells/turret.cell` and press F8 (the script is `scripts/turret.hd`); and `cells/pickup.cell` (`scripts/pickup.hd`): walk through the coins and up to the post.
 

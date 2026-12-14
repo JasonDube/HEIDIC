@@ -23,6 +23,7 @@ CATS = [
     ("Events", "Things that happen to an object from outside - being hit, running into a wall - and the other object, you (Part 3)."),
     ("Keys, mouse and player", "What the person playing does - keys, mouse buttons, clicking on things - and where they are (Part 4)."),
     ("Sound", "Playing the sounds declared with sound: once, from an object, over and over (Part 5)."),
+    ("Animation", "Playing a model's clips - walk, idle, a stagger - on its object (Part 6)."),
     ("Cells", "Places: loading a cell."),
     ("Time", "How long a frame took, how long Play has run."),
     ("Maths", "Numbers, operators and maths functions."),
@@ -621,6 +622,35 @@ w("Sound", "stop_sound", "stop_sound(NAME, my);",
   """stop_sound(crackle, my);   // the fire goes out""",
   see=["loop_sound"], status=BUILT)
 
+# ---------------------------------------------------------------- Animation (Part 6)
+w("Animation", "play_anim", "play_anim(\"NAME\");   play_anim(\"NAME\", SPEED);",
+  "Play one of my model's clips once, then hold its last frame.",
+  "Plays the clip at the speed it was made (or SPEED percent: 50 half, 200 double), and the script carries on at once. When it ends, the last frame stays. Starting another clip stops this one, straight away.",
+  """on hit {
+    play_anim("head");    // reels back
+}""",
+  remarks=["The name is in quotes: it comes from the model file. A wrong one is red in Play, with the names the model has.", "wait_anim() waits for it to finish."],
+  see=["loop_anim", "wait_anim", "animate"], status=BUILT)
+w("Animation", "loop_anim", "loop_anim(\"NAME\");   loop_anim(\"NAME\", SPEED);",
+  "Play a clip over and over, until another starts.",
+  "For walking, running, idling. The clip animates in place; move carries the object. Calling it again with the same clip and a new speed carries on at the new speed.",
+  """loop_anim("walk");
+while true { move(5 * dt, 0, 0); wait(1); }""",
+  see=["play_anim", "move"], status=BUILT)
+w("Animation", "wait_anim", "wait_anim();",
+  "Wait until my clip has played to its end.",
+  "A wait like wait_seconds: other tasks keep running. On a looping clip, waits for the end of the current loop. With no clip playing, doesn't wait.",
+  """play_anim("head");
+wait_anim();
+play_anim("leg");""",
+  see=["play_anim", "wait"], status=BUILT)
+w("Animation", "animate", "animate(\"NAME\", PERCENT);",
+  "Show a clip at that point: 0 the first frame, 100 the last.",
+  "The script sets the frame itself, as GameStudio's ent_animate did. Blends smoothly between frames. Stops any play_anim or loop_anim on my object.",
+  """let p = 0;
+while p < 100 { animate("head", p); p += 40 * dt; wait(1); }""",
+  see=["play_anim"], status=BUILT)
+
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [
     ("stop", "stop(OBJECT);", "Ends every task an object has.", "GameStudio's `proc_kill`."),
@@ -647,7 +677,7 @@ for x in W:
 C = ["# HEIDIC manual - contents and glossary", "",
      "Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.",
      "New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.", "",
-     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md)", ""]
+     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md)", ""]
 for cat, about in CATS:
     items = [x for x in W if x["cat"] == cat]
     if not items: continue

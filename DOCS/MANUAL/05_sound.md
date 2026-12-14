@@ -1,6 +1,6 @@
 # HEIDIC Manual, Part 5: Sound
 
-[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 4: Keys, the mouse and the player](04_keys.md)
+[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 4: Keys, the mouse and the player](04_keys.md) · [Part 6: Animation](06_animation.md)
 
 > Status (Dec 14 2026): **built** in LIME (step 5): `play_sound`, `loop_sound`, `stop_sound`, with an object and a volume, and the checks in section 7. LIME's sound is **miniaudio** (public domain / MIT-0, `third_party/miniaudio`). Demo: open HeidicDemo's `cells/gun.cell` and press F8: every click bangs (`sounds/gunshot.wav`, trimmed to the bang), and wind blows from the back wall: a line on screen says so, N1 stops it (`stop_sound`), N2 starts it again (`loop_sound`). The script is `scripts/gun.hd`.
 
