@@ -471,7 +471,7 @@ w("Events", "on", "on EVENT { ... }",
     remove(my);
 }""",
   remarks=["Put on blocks at the top of the action, so they're on from the start.", "No block, no reaction - there are no enable flags.", "When the action ends, its on blocks end too."],
-  see=["hit", "blocked", "you", "stop on"], status=PLANNED)
+  see=["hit", "blocked", "you", "stop on"], status=BUILT)
 w("Events", "hit", "on hit { ... }",
   "Something ran into me, or I ran into it.",
   "Happens when an object moved with `move` touches another object. Both get it: each one's `on hit` runs, with `you` as the other. Once per touch, not every frame they stay touching. Inside the block, `hit.x/y/z` is where they touched.",
@@ -479,14 +479,14 @@ w("Events", "hit", "on hit { ... }",
     remove(you);    // the bullet is used up
 }""",
   remarks=["Only move makes hits: setting my.x jumps without touching anything.", "An object never hits the object that created it."],
-  see=["on", "hit.x hit.y hit.z", "move", "you"], status=PLANNED)
+  see=["on", "hit.x hit.y hit.z", "move", "you"], status=BUILT)
 w("Events", "blocked", "on blocked { ... }",
   "I ran into the cell itself: the floor, a wall, the terrain.",
   "Happens when `move` stops my object at part of the cell rather than at another object. There's no `you`.",
   """on blocked {
     remove(my);     // a bullet that hit a wall
 }""",
-  see=["on", "hit", "move"], status=PLANNED)
+  see=["on", "hit", "move"], status=BUILT)
 w("Events", "you", "you.NAME",
   "The other object: the one that hit me, or (in a created object's action) my creator.",
   "Inside an `on` block, `you` is the other object. In an action started by `create`, `you` is the object that created it. It reads and changes like `my`: built-in values and any `var my.` value. After `remove(you)` its last values can still be read.",
@@ -495,7 +495,7 @@ w("Events", "you", "you.NAME",
     remove(you);
 }""",
   remarks=["Anywhere else, using you is a mistake, shown in red."],
-  see=["my", "on", "create"], status=PLANNED)
+  see=["my", "on", "create"], status=BUILT)
 w("Events", "hit.x hit.y hit.z", "hit.x  hit.y  hit.z",
   "Where the hit happened, in feet.",
   "Inside `on hit`: the point where the two objects touched, in the same feet as `my.x/y/z` (y up).",
@@ -503,7 +503,7 @@ w("Events", "hit.x hit.y hit.z", "hit.x  hit.y  hit.z",
     let height = hit.y - my.y;   // how far up from my feet
     if height > 5.5 { print("head"); }
 }""",
-  see=["hit", "my.x my.y my.z"], status=PLANNED, file="hit_xyz")
+  see=["hit", "my.x my.y my.z"], status=BUILT, file="hit_xyz")
 w("Events", "stop on", "stop on EVENT;",
   "Switch my on block for EVENT off.",
   "Later events of that kind do nothing (GameStudio's `my.event = null`). Reaching the `on` block again switches it back on.",
@@ -511,7 +511,7 @@ w("Events", "stop on", "stop on EVENT;",
     stop on hit;     // the first bullet only
     print("got me");
 }""",
-  see=["on"], status=PLANNED, file="stop_on")
+  see=["on"], status=BUILT, file="stop_on")
 w("Events", "move", "move(forward, sideways, up)",
   "Move my object, stopping at whatever is in the way; returns the feet moved.",
   "Distances in feet, along the way my object faces (`my.pan`). It stops at the first object or part of the cell in the way, and that stop fires `on hit` (or `on blocked`). Returns how far it got: less than asked means it was stopped.",
@@ -522,20 +522,20 @@ w("Events", "move", "move(forward, sideways, up)",
     }
 }""",
   remarks=["Objects with my.passable = true are moved through, with no hit."],
-  see=["hit", "blocked", "my.passable"], status=PLANNED)
+  see=["hit", "blocked", "my.passable"], status=BUILT)
 w("Events", "my.passable", "my.passable = true;",
   "Others move straight through me, with no hit.",
   "For ghosts, trigger zones, effects. `false` (the start) means solid.",
   """action ghost() {
     my.passable = true;
 }""",
-  see=["move", "hit"], status=PLANNED, file="my_passable")
+  see=["move", "hit"], status=BUILT, file="my_passable")
 w("Events", "create", "create(MODEL, x, y, z, ACTION);",
   "Make an object during Play and start its action.",
   "Makes a new object from a model declared at the top of a file (`model bullet = \"bullet.glb\";`) at x, y, z (feet), facing the way its creator faces, and starts ACTION on it. In that action, `you` is the creator.",
   """create(bullet, my.x, my.y + 5, my.z, bullet_fly);""",
   remarks=["Created objects belong to Play only: when Play ends they're gone.", "A created object never hits its creator."],
-  see=["model", "you", "move"], status=PLANNED)
+  see=["model", "you", "move"], status=BUILT)
 
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [

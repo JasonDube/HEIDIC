@@ -77,15 +77,15 @@ Things that happen to an object from outside - being hit, running into a wall - 
 
 | Word | Written | What it means |
 |---|---|---|
-| [**on**](reference/on.md) | `on EVENT { ... }` | Whenever EVENT happens to my object, run this. *(planned)* |
-| [**hit**](reference/hit.md) | `on hit { ... }` | Something ran into me, or I ran into it. *(planned)* |
-| [**blocked**](reference/blocked.md) | `on blocked { ... }` | I ran into the cell itself: the floor, a wall, the terrain. *(planned)* |
-| [**you**](reference/you.md) | `you.NAME` | The other object: the one that hit me, or (in a created object's action) my creator. *(planned)* |
-| [**hit.x hit.y hit.z**](reference/hit_xyz.md) | `hit.x  hit.y  hit.z` | Where the hit happened, in feet. *(planned)* |
-| [**stop on**](reference/stop_on.md) | `stop on EVENT;` | Switch my on block for EVENT off. *(planned)* |
-| [**move**](reference/move.md) | `move(forward, sideways, up)` | Move my object, stopping at whatever is in the way; returns the feet moved. *(planned)* |
-| [**my.passable**](reference/my_passable.md) | `my.passable = true;` | Others move straight through me, with no hit. *(planned)* |
-| [**create**](reference/create.md) | `create(MODEL, x, y, z, ACTION);` | Make an object during Play and start its action. *(planned)* |
+| [**on**](reference/on.md) | `on EVENT { ... }` | Whenever EVENT happens to my object, run this. |
+| [**hit**](reference/hit.md) | `on hit { ... }` | Something ran into me, or I ran into it. |
+| [**blocked**](reference/blocked.md) | `on blocked { ... }` | I ran into the cell itself: the floor, a wall, the terrain. |
+| [**you**](reference/you.md) | `you.NAME` | The other object: the one that hit me, or (in a created object's action) my creator. |
+| [**hit.x hit.y hit.z**](reference/hit_xyz.md) | `hit.x  hit.y  hit.z` | Where the hit happened, in feet. |
+| [**stop on**](reference/stop_on.md) | `stop on EVENT;` | Switch my on block for EVENT off. |
+| [**move**](reference/move.md) | `move(forward, sideways, up)` | Move my object, stopping at whatever is in the way; returns the feet moved. |
+| [**my.passable**](reference/my_passable.md) | `my.passable = true;` | Others move straight through me, with no hit. |
+| [**create**](reference/create.md) | `create(MODEL, x, y, z, ACTION);` | Make an object during Play and start its action. |
 
 ## Cells
 

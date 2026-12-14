@@ -1,6 +1,6 @@
 # create
 
-**Events** · Planned (not built yet)
+**Events** · Built (step 1, Dec 13 2026)
 
 ```
 create(MODEL, x, y, z, ACTION);

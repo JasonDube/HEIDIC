@@ -2,7 +2,7 @@
 
 [Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md)
 
-> Status (Dec 13 2026): this is the design. It is not built yet. Each word will be marked as built once it works in LIME.
+> Status (Dec 13 2026): **built** in LIME (step 3): `on hit`, `on blocked`, `stop on`, `you`, `hit.x/y/z`, `move`, `create`, `my.passable`, and the checks in section 9. Demo: open HeidicDemo's `cells/turret.cell` and press F8 (the script is `scripts/turret.hd`).
 
 An action runs its own code: it turns, it waits, it walks. An **event** is something that happens *to* it from outside: a bullet hits it, or it walks into a wall. In GameStudio you switched each kind of event on with an `enable_` flag and named one function to run for all of them (`my.event = compute_shot_pos;`). In HEIDIC you write what should happen right inside the action, in an **`on` block**.
 
@@ -57,7 +57,7 @@ on hit {
 - **Changing `you` works too:** `you.visible = false;`, `remove(you);`.
 - **After `remove(you)`, `you` can still be read** in the rest of the block: its last place, its values. That's why GameStudio's `vec_set(bullet_pos, you.pos)` ("store the bullet's coords before they get lost") isn't needed.
 - **Outside an `on` block, `you` has one other meaning:** in an action started by `create` (section 6), `you` is the object that created it, for example the gun that fired the bullet.
-- **Everywhere else, using `you` is a mistake**, shown in red: "you is only in an on block, or in an action started by create".
+- **In `main` there's no `you`**: using it there is a mistake, shown in red. Anywhere else with no `you` at that moment (an action that wasn't created), the task stops with a red line saying so.
 
 ---
 
@@ -85,7 +85,13 @@ on hit {
 
 - **Only `move` makes hits.** An object moved by setting `my.x` directly jumps there without touching anything on the way, as in GameStudio. Use `move` when it should collide.
 - **Both sides get `hit`.** When the bullet runs into the guard, the bullet's `on hit` runs (you = the guard), and the guard's `on hit` runs (you = the bullet).
-- **Later parts add more:** being clicked, being seen by another object, a key pressed. They're all `on` blocks the same way.
+- **Later parts add more:** being clicked, being seen by another object, a key pressed, the player walking into something. They're all `on` blocks the same way.
+
+**How step 3 decides, in LIME:**
+- **A thing or the cell?** An object with an action, or one made by `create`, is a *thing*: running into it is `hit`. Every other object (the floor, walls, rocks, anything with no action) is part of the *cell*: running into it is `blocked`.
+- **Bodies are boxes.** Each object's body is the box around its shape, turned with it. Close enough for bullets and crates; a bumpy terrain counts as its whole box, so for now it's better left without `move` across it.
+- **Already touching doesn't block.** Something a mover is already inside when it starts (the floor a guard stands on) doesn't stop it, so it can always move out.
+- **Hidden objects have no body**, and neither do removed ones.
 
 ---
 
@@ -95,7 +101,7 @@ The damage tutorial needs two more words to make hits happen.
 
 ### `move(forward, sideways, up);`
 
-Moves my object by those distances in feet, along the way it faces (`my.pan`). It stops at the first thing in the way, and that stop is what fires `on hit` (or `on blocked`).
+Moves my object by those distances in feet, along the way it faces (`my.pan`, and `my.tilt` too: a tilted bullet flies up). Forward is the way a model file faces; sideways is to its right. It stops at the first thing in the way, and that stop is what fires `on hit` (or `on blocked`).
 
 ```
 action bullet_fly() {
@@ -184,7 +190,7 @@ Mistakes are shown in red in Attributes > Action, on the script's node in the No
 
 - an `on` block outside an action;
 - an event name HEIDIC doesn't know (`on hti`, with a "did you mean hit?" guess);
-- `you` where there's no `you` (section 3);
+- `you` in `main` (section 3);
 - `hit.x/y/z` outside an `on hit` block;
 - `create` with a model that wasn't declared, or an action that doesn't exist.
 
