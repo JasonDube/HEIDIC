@@ -1,18 +1,29 @@
 # you
 
-**Coming next** · Planned (not built yet)
+**Events** · Planned (not built yet)
 
 ```
-you
+you.NAME
 ```
 
-In an event (being hit, bumping into something), `you` is the other object. Checked: once it's gone it reads as nothing. Needed for the AUM 20 damage tutorial.
+Inside an `on` block, `you` is the other object. In an action started by `create`, `you` is the object that created it. It reads and changes like `my`: built-in values and any `var my.` value. After `remove(you)` its last values can still be read.
+
+## Remarks
+
+- Anywhere else, using you is a mistake, shown in red.
 
 ## Example
 
 ```
-(not built yet)
+on hit {
+    my.health -= you.damage;
+    remove(you);
+}
 ```
+
+## See also
+
+[my](my.md) · [on](on.md) · [create](create.md)
 
 ---
 [Contents](../00_contents.md)

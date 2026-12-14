@@ -16,9 +16,11 @@ def w(cat, name, sig, short, text, example, params=None, returns=None, remarks=N
 
 CATS = [
     ("Program structure", "How a script is laid out: where the game starts, actions, functions, locals, comments."),
+    ("Declarations", "What goes at the top of a file: globals, values on objects, files the game uses (Part 2)."),
     ("Flow", "Loops and choices."),
     ("Waiting and tasks", "The scheduler: how hundreds of actions run side by side, one frame at a time."),
     ("My object", "Reading and changing the object an action belongs to."),
+    ("Events", "Things that happen to an object from outside - being hit, running into a wall - and the other object, you (Part 3)."),
     ("Cells", "Places: loading a cell."),
     ("Time", "How long a frame took, how long Play has run."),
     ("Maths", "Numbers, operators and maths functions."),
@@ -84,7 +86,23 @@ w("Program structure", "Attributes > Action", "Attributes > Action (in LIME)",
 4. F8 - it turns.""",
   remarks=["Saved in the cell on F5.",
            "A copy shows its master's action and takes any change made to the master."],
-  see=["action", "main.hd"], file="attributes_action")
+  see=["action", "main.hd", "script node"], file="attributes_action")
+
+w("Program structure", "script node", "Script node (in LIME's Node Graph)",
+  "A script, shown in the Node Graph: wire it to an object to give that object its action.",
+  "The **Script** tile (the sheet of paper) on the Node Graph's scene page makes a node and its file, `<project>/scripts/script1.hd`, "
+  "opened in Windows > Code with a starter action in it. Rename the node and the file is renamed too. Double-click the node to open the script. "
+  "Wire the node's bottom pin to an object's top pin: the object gets the script's action (if the script has several, you pick one from a list). "
+  "Right-click the wire, or drag it off, to take the action away. A script with a mistake turns its node **red**, with the line number on it.",
+  """1. Node Graph, scene page: click the Script tile.  -> script1, open in Windows > Code
+2. Rename the node: bouncer.                        -> scripts/bouncer.hd
+3. Write the action in it, save.
+4. Wire bouncer's bottom pin to the box's top pin.
+5. F8 - the box runs bouncer.""",
+  remarks=["The wire and Attributes > Action are the same thing, drawn two ways: change one and the other follows.",
+           "Deleting the node never deletes the script file.",
+           "The graph only shows and connects; the code is always in the .hd file."],
+  see=["action", "Attributes > Action"], file="script_node")
 
 w("Program structure", "fn", "fn NAME(): void { ... }",
   "Defines a function: code you can start from an action or from main.",
@@ -132,7 +150,7 @@ w("Program structure", "let", "let NAME = VALUE;",
 }""",
   remarks=["`let n;` with no value starts at 0.",
            "A type is allowed and ignored for now: `let speed: f32 = 5.0;`.",
-           "`var` is accepted as another spelling of `let`.",
+           "`var` is accepted as another spelling of `let` in step 1; from step 2, `var` is only for globals at the top of a file.",
            "A local made inside `{ }` is known only inside them."],
   see=["assignment", "my"])
 
@@ -170,6 +188,36 @@ w("Program structure", "true false", "true   false   (also on   off)",
   """my.visible = false;
 while true { ... }""",
   see=["while", "if"], file="true_false")
+
+# ---------------------------------------------------------------- Declarations (Part 2 - planned)
+w("Declarations", "var", "var NAME = VALUE;",
+  "A global number, shared by the whole game.",
+  "Written at the top of a file, outside any function. Every action and function can read and change it. Each Play starts with the declared value.",
+  """var score = 0;
+
+action coin() {
+    score += 10;
+    remove(my);
+}""",
+  remarks=["Only at the top of a file; inside a function, use `let`.", "A local can't have a global's name."],
+  see=["var my.", "let"], status=PLANNED)
+w("Declarations", "var my.", "var my.NAME = VALUE;",
+  "A value every object has its own copy of.",
+  "Replaces GameStudio's `define NAME skill1`. Every object gets its own copy, starting at the declared value. Using a `my.` value that was never declared is a mistake, shown in red with a \"did you mean\" guess.",
+  """var my.health = 100;
+
+action enemy() {
+    while my.health > 0 { wait(1); }
+    remove(my);
+}""",
+  remarks=["Built-in values (x y z pan tilt roll scale ambient visible) can't be declared again."],
+  see=["var", "my"], status=PLANNED, file="var_my")
+for nm, ext, folder, what in [("sound", "wav", "sounds/", "a sound the game uses"), ("image", "png", "images/", "a picture the game uses (crosshair, panel, icon)"), ("model", "glb", "models/", "a model the script creates during play (bullets, effects)")]:
+    w("Declarations", nm, nm + ' NAME = "file.' + ext + '";',
+      what[0].upper() + what[1:] + ", loaded before Play.",
+      "Declares " + what + ". Only the file name: Nitro finds it in the project's `" + folder + "` folder (or the project folder). Loaded before Play starts, and it's on the finished game's packing list.",
+      nm + ' shot = "shot.' + ext + '";' if nm != "image" else 'image crosshair = "crosshair.png";',
+      remarks=["A missing file is a red line naming it; the game still runs."], see=["var"], status=PLANNED)
 
 # ---------------------------------------------------------------- Flow
 w("Flow", "while", "while CONDITION { ... }",
@@ -411,10 +459,86 @@ w("Debugging", "print", "print(\"WORDS\");   print(\"WORDS\", VALUE);",
 print("height", my.y);       // height 12.5""",
   remarks=["The last 8 lines are shown. Mistakes (file and line) show in red the same way."])
 
+# ---------------------------------------------------------------- Events (Part 3 - planned)
+w("Events", "on", "on EVENT { ... }",
+  "Whenever EVENT happens to my object, run this.",
+  "Written inside an action. Reaching the block switches it on; from then on, every time the event happens the block runs as its own task beside the action, with the same `my`. It can `wait`. While it's still running, the same event is skipped (one at a time).",
+  """action guard() {
+    on hit {
+        my.health -= 25;
+    }
+    while my.health > 0 { wait(1); }
+    remove(my);
+}""",
+  remarks=["Put on blocks at the top of the action, so they're on from the start.", "No block, no reaction - there are no enable flags.", "When the action ends, its on blocks end too."],
+  see=["hit", "blocked", "you", "stop on"], status=PLANNED)
+w("Events", "hit", "on hit { ... }",
+  "Something ran into me, or I ran into it.",
+  "Happens when an object moved with `move` touches another object. Both get it: each one's `on hit` runs, with `you` as the other. Once per touch, not every frame they stay touching. Inside the block, `hit.x/y/z` is where they touched.",
+  """on hit {
+    remove(you);    // the bullet is used up
+}""",
+  remarks=["Only move makes hits: setting my.x jumps without touching anything.", "An object never hits the object that created it."],
+  see=["on", "hit.x hit.y hit.z", "move", "you"], status=PLANNED)
+w("Events", "blocked", "on blocked { ... }",
+  "I ran into the cell itself: the floor, a wall, the terrain.",
+  "Happens when `move` stops my object at part of the cell rather than at another object. There's no `you`.",
+  """on blocked {
+    remove(my);     // a bullet that hit a wall
+}""",
+  see=["on", "hit", "move"], status=PLANNED)
+w("Events", "you", "you.NAME",
+  "The other object: the one that hit me, or (in a created object's action) my creator.",
+  "Inside an `on` block, `you` is the other object. In an action started by `create`, `you` is the object that created it. It reads and changes like `my`: built-in values and any `var my.` value. After `remove(you)` its last values can still be read.",
+  """on hit {
+    my.health -= you.damage;
+    remove(you);
+}""",
+  remarks=["Anywhere else, using you is a mistake, shown in red."],
+  see=["my", "on", "create"], status=PLANNED)
+w("Events", "hit.x hit.y hit.z", "hit.x  hit.y  hit.z",
+  "Where the hit happened, in feet.",
+  "Inside `on hit`: the point where the two objects touched, in the same feet as `my.x/y/z` (y up).",
+  """on hit {
+    let height = hit.y - my.y;   // how far up from my feet
+    if height > 5.5 { print("head"); }
+}""",
+  see=["hit", "my.x my.y my.z"], status=PLANNED, file="hit_xyz")
+w("Events", "stop on", "stop on EVENT;",
+  "Switch my on block for EVENT off.",
+  "Later events of that kind do nothing (GameStudio's `my.event = null`). Reaching the `on` block again switches it back on.",
+  """on hit {
+    stop on hit;     // the first bullet only
+    print("got me");
+}""",
+  see=["on"], status=PLANNED, file="stop_on")
+w("Events", "move", "move(forward, sideways, up)",
+  "Move my object, stopping at whatever is in the way; returns the feet moved.",
+  "Distances in feet, along the way my object faces (`my.pan`). It stops at the first object or part of the cell in the way, and that stop fires `on hit` (or `on blocked`). Returns how far it got: less than asked means it was stopped.",
+  """action bullet_fly() {
+    while true {
+        move(60 * dt, 0, 0);   // 60 feet a second
+        wait(1);
+    }
+}""",
+  remarks=["Objects with my.passable = true are moved through, with no hit."],
+  see=["hit", "blocked", "my.passable"], status=PLANNED)
+w("Events", "my.passable", "my.passable = true;",
+  "Others move straight through me, with no hit.",
+  "For ghosts, trigger zones, effects. `false` (the start) means solid.",
+  """action ghost() {
+    my.passable = true;
+}""",
+  see=["move", "hit"], status=PLANNED, file="my_passable")
+w("Events", "create", "create(MODEL, x, y, z, ACTION);",
+  "Make an object during Play and start its action.",
+  "Makes a new object from a model declared at the top of a file (`model bullet = \"bullet.glb\";`) at x, y, z (feet), facing the way its creator faces, and starts ACTION on it. In that action, `you` is the creator.",
+  """create(bullet, my.x, my.y + 5, my.z, bullet_fly);""",
+  remarks=["Created objects belong to Play only: when Play ends they're gone.", "A created object never hits its creator."],
+  see=["model", "you", "move"], status=PLANNED)
+
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [
-    ("you", "you", "The other object in an event: the bullet that hit me.", "In an event (being hit, bumping into something), `you` is the other object. Checked: once it's gone it reads as nothing. Needed for the AUM 20 damage tutorial."),
-    ("events", "my.event = NAME;", "A function that runs when something happens to my object.", "Being hit, being touched, bumping into something. The event function runs as its own task and can wait."),
     ("stop", "stop(OBJECT);", "Ends every task an object has.", "GameStudio's `proc_kill`."),
     ("only_one", "only_one", "At the top of a function: only one copy of it may run.", "A new copy stops the old one (GameStudio's `proc_kill(4)` / `exclusive_global`)."),
 ]:
@@ -439,7 +563,7 @@ for x in W:
 C = ["# HEIDIC manual - contents and glossary", "",
      "Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.",
      "New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.", "",
-     "**Chapters:** [1. Actions and wait](01_wait.md)", ""]
+     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md)", ""]
 for cat, about in CATS:
     items = [x for x in W if x["cat"] == cat]
     if not items: continue

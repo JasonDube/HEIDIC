@@ -3,7 +3,7 @@
 Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.
 New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.
 
-**Chapters:** [1. Actions and wait](01_wait.md)
+**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md)
 
 ## Program structure
 
@@ -15,6 +15,7 @@ How a script is laid out: where the game starts, actions, functions, locals, com
 | [**main.hd**](reference/main_hd.md) | `main.hd` | The project's first script file, in the project folder. |
 | [**action**](reference/action.md) | `action NAME() { ... }` | Code that belongs to an object and runs for as long as it lives. |
 | [**Attributes > Action**](reference/attributes_action.md) | `Attributes > Action (in LIME)` | Where you give an object its action. |
+| [**script node**](reference/script_node.md) | `Script node (in LIME's Node Graph)` | A script, shown in the Node Graph: wire it to an object to give that object its action. |
 | [**fn**](reference/fn.md) | `fn NAME(): void { ... }` | Defines a function: code you can start from an action or from main. |
 | [**calling a function**](reference/call.md) | `NAME();` | Starts a function, with the same my. |
 | [**let**](reference/let.md) | `let NAME = VALUE;` | Makes a local number, kept across waits. |
@@ -22,6 +23,18 @@ How a script is laid out: where the game starts, actions, functions, locals, com
 | [**return**](reference/return.md) | `return;` | Ends this function or action here. |
 | [**comments**](reference/comments.md) | `// to the end of the line      /* ... */` | Notes for people; Nitro skips them. |
 | [**true false**](reference/true_false.md) | `true   false   (also on   off)` | 1 and 0. |
+
+## Declarations
+
+What goes at the top of a file: globals, values on objects, files the game uses (Part 2).
+
+| Word | Written | What it means |
+|---|---|---|
+| [**var**](reference/var.md) | `var NAME = VALUE;` | A global number, shared by the whole game. *(planned)* |
+| [**var my.**](reference/var_my.md) | `var my.NAME = VALUE;` | A value every object has its own copy of. *(planned)* |
+| [**sound**](reference/sound.md) | `sound NAME = "file.wav";` | A sound the game uses, loaded before Play. *(planned)* |
+| [**image**](reference/image.md) | `image NAME = "file.png";` | A picture the game uses (crosshair, panel, icon), loaded before Play. *(planned)* |
+| [**model**](reference/model.md) | `model NAME = "file.glb";` | A model the script creates during play (bullets, effects), loaded before Play. *(planned)* |
 
 ## Flow
 
@@ -57,6 +70,22 @@ Reading and changing the object an action belongs to.
 | [**my.ambient**](reference/my_ambient.md) | `my.ambient` | How bright my object looks: 0 normal, 100 twice as bright, -100 black. |
 | [**my.visible**](reference/my_visible.md) | `my.visible` | 1 shown, 0 hidden. |
 | [**remove**](reference/remove.md) | `remove(my);` | Takes my object out of the game; all its tasks end. |
+
+## Events
+
+Things that happen to an object from outside - being hit, running into a wall - and the other object, you (Part 3).
+
+| Word | Written | What it means |
+|---|---|---|
+| [**on**](reference/on.md) | `on EVENT { ... }` | Whenever EVENT happens to my object, run this. *(planned)* |
+| [**hit**](reference/hit.md) | `on hit { ... }` | Something ran into me, or I ran into it. *(planned)* |
+| [**blocked**](reference/blocked.md) | `on blocked { ... }` | I ran into the cell itself: the floor, a wall, the terrain. *(planned)* |
+| [**you**](reference/you.md) | `you.NAME` | The other object: the one that hit me, or (in a created object's action) my creator. *(planned)* |
+| [**hit.x hit.y hit.z**](reference/hit_xyz.md) | `hit.x  hit.y  hit.z` | Where the hit happened, in feet. *(planned)* |
+| [**stop on**](reference/stop_on.md) | `stop on EVENT;` | Switch my on block for EVENT off. *(planned)* |
+| [**move**](reference/move.md) | `move(forward, sideways, up)` | Move my object, stopping at whatever is in the way; returns the feet moved. *(planned)* |
+| [**my.passable**](reference/my_passable.md) | `my.passable = true;` | Others move straight through me, with no hit. *(planned)* |
+| [**create**](reference/create.md) | `create(MODEL, x, y, z, ACTION);` | Make an object during Play and start its action. *(planned)* |
 
 ## Cells
 
@@ -101,12 +130,10 @@ Words in the design that aren't built yet.
 
 | Word | Written | What it means |
 |---|---|---|
-| [**you**](reference/you.md) | `you` | The other object in an event: the bullet that hit me. *(planned)* |
-| [**events**](reference/events.md) | `my.event = NAME;` | A function that runs when something happens to my object. *(planned)* |
 | [**stop**](reference/stop.md) | `stop(OBJECT);` | Ends every task an object has. *(planned)* |
 | [**only_one**](reference/only_one.md) | `only_one` | At the top of a function: only one copy of it may run. *(planned)* |
 
 ## A-Z
 
-[abs sqrt floor](reference/abs_sqrt_floor.md) · [action](reference/action.md) · [assignment](reference/assignment.md) · [Attributes > Action](reference/attributes_action.md) · [break](reference/break.md) · [calling a function](reference/call.md) · [comments](reference/comments.md) · [dt](reference/dt.md) · [events](reference/events.md) · [fn](reference/fn.md) · [if](reference/if.md) · [let](reference/let.md) · [load_cell](reference/load_cell.md) · [main](reference/main.md) · [main.hd](reference/main_hd.md) · [min max clamp](reference/min_max_clamp.md) · [my](reference/my.md) · [my.ambient](reference/my_ambient.md) · [my.pan my.tilt my.roll](reference/my_angles.md) · [my.scale](reference/my_scale.md) · [my.visible](reference/my_visible.md) · [my.x my.y my.z](reference/my_xyz.md) · [only_one](reference/only_one.md) · [operators](reference/operators.md) · [print](reference/print.md) · [random](reference/random.md) · [remove](reference/remove.md) · [return](reference/return.md) · [sin cos atan2](reference/sin_cos_atan2.md) · [stop](reference/stop.md) · [task](reference/task.md) · [time](reference/time.md) · [true false](reference/true_false.md) · [wait](reference/wait.md) · [wait_late](reference/wait_late.md) · [wait_seconds](reference/wait_seconds.md) · [while](reference/while.md) · [you](reference/you.md)
+[abs sqrt floor](reference/abs_sqrt_floor.md) · [action](reference/action.md) · [assignment](reference/assignment.md) · [Attributes > Action](reference/attributes_action.md) · [blocked](reference/blocked.md) · [break](reference/break.md) · [calling a function](reference/call.md) · [comments](reference/comments.md) · [create](reference/create.md) · [dt](reference/dt.md) · [fn](reference/fn.md) · [hit](reference/hit.md) · [hit.x hit.y hit.z](reference/hit_xyz.md) · [if](reference/if.md) · [image](reference/image.md) · [let](reference/let.md) · [load_cell](reference/load_cell.md) · [main](reference/main.md) · [main.hd](reference/main_hd.md) · [min max clamp](reference/min_max_clamp.md) · [model](reference/model.md) · [move](reference/move.md) · [my](reference/my.md) · [my.ambient](reference/my_ambient.md) · [my.pan my.tilt my.roll](reference/my_angles.md) · [my.passable](reference/my_passable.md) · [my.scale](reference/my_scale.md) · [my.visible](reference/my_visible.md) · [my.x my.y my.z](reference/my_xyz.md) · [on](reference/on.md) · [only_one](reference/only_one.md) · [operators](reference/operators.md) · [print](reference/print.md) · [random](reference/random.md) · [remove](reference/remove.md) · [return](reference/return.md) · [script node](reference/script_node.md) · [sin cos atan2](reference/sin_cos_atan2.md) · [sound](reference/sound.md) · [stop](reference/stop.md) · [stop on](reference/stop_on.md) · [task](reference/task.md) · [time](reference/time.md) · [true false](reference/true_false.md) · [var](reference/var.md) · [var my.](reference/var_my.md) · [wait](reference/wait.md) · [wait_late](reference/wait_late.md) · [wait_seconds](reference/wait_seconds.md) · [while](reference/while.md) · [you](reference/you.md)
 

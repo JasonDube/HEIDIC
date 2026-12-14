@@ -24,7 +24,7 @@ The **Action** tab of LIME's Attributes panel. Pick the object, then pick an act
 
 ## See also
 
-[action](action.md) · [main.hd](main_hd.md)
+[action](action.md) · [main.hd](main_hd.md) · [script node](script_node.md)
 
 ---
 [Contents](../00_contents.md)
