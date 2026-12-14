@@ -24,6 +24,7 @@ CATS = [
     ("Keys, mouse and player", "What the person playing does - keys, mouse buttons, clicking on things - and where they are (Part 4)."),
     ("Sound", "Playing the sounds declared with sound: once, from an object, over and over (Part 5)."),
     ("Animation", "Playing a model's clips - walk, idle, a stagger - on its object (Part 6)."),
+    ("Physics", "Objects that fall, tumble and bounce by themselves, pushes and blasts, ragdolls (Part 7)."),
     ("Cells", "Places: loading a cell."),
     ("Time", "How long a frame took, how long Play has run."),
     ("Maths", "Numbers, operators and maths functions."),
@@ -651,6 +652,37 @@ w("Animation", "animate", "animate(\"NAME\", PERCENT);",
 while p < 100 { animate("head", p); p += 40 * dt; wait(1); }""",
   see=["play_anim"], status=BUILT)
 
+# ---------------------------------------------------------------- Physics (Part 7)
+w("Physics", "physics", "physics(my);   physics(my, box | ball | still | off);",
+  "Hand an object to physics: it falls, tumbles and collides by itself - or back to the script with off.",
+  "Its own shape when none is given; box and ball are simpler shapes for physics to use. still makes it solid without moving. While physics has it, my.x and the rest can be read but not set - push it instead.",
+  """physics(my);
+my.bounce = 30;""",
+  remarks=["The cell's floor and walls are solid already.", "Everything physics moved is put back when Play ends."],
+  see=["push", "my.mass", "ragdoll"], status=BUILT)
+w("Physics", "my.mass", "my.mass = POUNDS;", "An object's weight for physics, in pounds.",
+  "Without it, physics works it out from the object's size. Heavier things are harder to push.", "my.mass = 40;", see=["physics"], status=BUILT)
+w("Physics", "my.bounce", "my.bounce = 0 ... 100;", "How much speed it keeps when it hits something.",
+  "0 a sack of flour, 100 a rubber ball. 20 to start.", "my.bounce = 60;", see=["physics"], status=BUILT)
+w("Physics", "my.friction", "my.friction = 0 ... 100;", "How much it grips when it slides.",
+  "0 ice, 100 rubber on stone. 50 to start.", "my.friction = 20;", see=["physics"], status=BUILT)
+w("Physics", "push", "push(my | you, FORWARD, SIDEWAYS, UP);   push(..., world);",
+  "Give a physics object a kick of speed, in feet a second.",
+  "The directions are its own, like move; add world for the world's (up is always up). It happens once - a steady push is a push every frame.",
+  "push(my, 0, 0, 20);    // jump", see=["blast", "physics"], status=BUILT)
+w("Physics", "blast", "blast(X, Y, Z, RADIUS, SPEED);",
+  "Push every physics object near a point straight away from it.",
+  "Full SPEED (feet a second) at the point, fading to nothing at RADIUS feet. Ragdolls feel it too.",
+  "blast(hit.x, hit.y, hit.z, 15, 60);", see=["push"], status=BUILT)
+w("Physics", "hit.speed", "hit.speed", "In on hit: how fast the two things met, in feet a second.",
+  "Tells a slam from a nudge - a crate settling touches the floor many times at a crawl.",
+  "if hit.speed > 10 { play_sound(thud, my); }", see=["hit"], status=BUILT)
+w("Physics", "ragdoll", "ragdoll(my);   ragdoll(my, you);",
+  "Go limp from the pose it's in right now, and fall.",
+  "With you, it's knocked the way you was moving, where you struck. Its joints bend like a body's, built from its skeleton. It stays down until Play ends.",
+  """on hit { stop on hit; ragdoll(my, you); remove(you); }""",
+  remarks=["Needs a character with bones - a model with only recorded clips has none."], see=["blast", "play_anim"], status=BUILT)
+
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [
     ("stop", "stop(OBJECT);", "Ends every task an object has.", "GameStudio's `proc_kill`."),
@@ -677,7 +709,7 @@ for x in W:
 C = ["# HEIDIC manual - contents and glossary", "",
      "Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.",
      "New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.", "",
-     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md)", ""]
+     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md) · [7. Physics](07_physics.md)", ""]
 for cat, about in CATS:
     items = [x for x in W if x["cat"] == cat]
     if not items: continue

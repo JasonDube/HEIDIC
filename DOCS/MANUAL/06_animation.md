@@ -1,6 +1,6 @@
 # HEIDIC Manual, Part 6: Animation
 
-[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 4: Keys, the mouse and the player](04_keys.md) · [Part 5: Sound](05_sound.md)
+[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 4: Keys, the mouse and the player](04_keys.md) · [Part 5: Sound](05_sound.md) · [Part 7: Physics](07_physics.md)
 
 > Status (Dec 14 2026): **built** in LIME (step 6): `play_anim`, `loop_anim`, `wait_anim`, `animate`, with speed, and the checks in section 8. Demo: open HeidicDemo's `cells/enemy.cell` and press F8, then shoot the guards in the head, the body or the leg (the script is `scripts/enemy.hd`).
 
