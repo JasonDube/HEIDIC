@@ -1,0 +1,32 @@
+# main
+
+**Program structure** · Built (step 1, Dec 13 2026)
+
+```
+fn main(): void { ... }
+```
+
+The function every game starts with. Nitro looks for `fn main()` in the project's scripts and runs it once, when you press F8 in LIME (and, later, when someone starts the finished game). It runs before any object's action starts. `main` belongs to no object, so it has no `my`.
+
+## Remarks
+
+- A project has one `main`. Two files that both have one is a mistake, shown in red.
+- `main` can `wait` like any other function: it's a task too.
+- Using `my` inside `main` stops it with a red line: main belongs to no object.
+- A project with no `main` still plays: every object's action starts anyway.
+
+## Example
+
+```
+fn main(): void {
+    print("the game begins");
+    load_cell("damage");    // opens <project>/cells/damage.cell
+}
+```
+
+## See also
+
+[fn](fn.md) · [action](action.md) · [load_cell](load_cell.md) · [main.hd](main_hd.md)
+
+---
+[Contents](../00_contents.md)
