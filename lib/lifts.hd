@@ -1,0 +1,11 @@
+// lifts.hd - a shared HEIDIC library (~/Documents/HEIDIC/lib): lifts and platforms.
+// A game uses it with  include "lifts.hd";  in its main script.
+//   lift  the up and down arrows move it, 4 feet a second
+
+action lift() {
+    while true {
+        if key.up { my.y += 4 * dt; }       // rises while the up arrow is held
+        if key.down { my.y -= 4 * dt; }
+        wait(1);
+    }
+}

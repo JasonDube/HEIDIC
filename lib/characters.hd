@@ -1,0 +1,26 @@
+// characters.hd - a shared HEIDIC library (~/Documents/HEIDIC/lib): characters any game can use.
+// A game uses it with  include "characters.hd";  in its main script (HEIDIC manual: the game, main and include).
+//   target_guard  takes 3 hits, says where each one struck, falls over on the last
+//   friendly      click on it from close by and it talks
+
+var my.lives = 3;
+
+action target_guard() {
+    on hit {
+        my.lives -= 1;
+        if hit.y > 4.5 { print("head shot - hits left", my.lives); }
+        else if hit.y > 2.5 { print("body shot - hits left", my.lives); }
+        else { print("leg shot - hits left", my.lives); }
+        remove(you);
+        if my.lives <= 0 { stop on hit; my.roll = 90; }
+    }
+    while true { wait(1); }
+}
+
+action friendly() {
+    on click {                                                // you = the player
+        if distance(you, my) < 12 { print("hello! don't shoot me"); }   // within 12 feet
+        else { print("come closer, I can't hear you"); }
+    }
+    while true { wait(1); }
+}
