@@ -1,6 +1,6 @@
 # HEIDIC Manual, Part 4: Keys, the mouse and the player
 
-[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 5: Sound](05_sound.md) · [Part 6: Animation](06_animation.md) · [Part 7: Physics](07_physics.md)
+[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 5: Sound](05_sound.md) · [Part 6: Animation](06_animation.md) · [Part 7: Physics](07_physics.md) · [Part 8: Bots](08_bots.md)
 
 > Status (Dec 14 2026): **built** in LIME (step 4): `key.NAME`, `on key NAME`, `on click`, `mouse.move_x/move_y`, `player`, `distance`, and the checks in section 8. Demo: open HeidicDemo's `cells/gun.cell` and press F8 (the script is `scripts/gun.hd`). There the gun is a small box by the start with `on key mouse_left` in its action, so it fires only in that cell; a game's gun goes in `main`, as in section 7.
 

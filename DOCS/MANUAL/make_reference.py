@@ -25,6 +25,7 @@ CATS = [
     ("Sound", "Playing the sounds declared with sound: once, from an object, over and over (Part 5)."),
     ("Animation", "Playing a model's clips - walk, idle, a stagger - on its object (Part 6)."),
     ("Physics", "Objects that fall, tumble and bounce by themselves, pushes and blasts, ragdolls (Part 7)."),
+    ("Bots", "Cortex's bots: skills that run every frame, actions for crowds, and directing Go (Part 8)."),
     ("Cells", "Places: loading a cell."),
     ("Time", "How long a frame took, how long Play has run."),
     ("Maths", "Numbers, operators and maths functions."),
@@ -683,6 +684,36 @@ w("Physics", "ragdoll", "ragdoll(my);   ragdoll(my, you);",
   """on hit { stop on hit; ragdoll(my, you); remove(you); }""",
   remarks=["Needs a character with bones - a model with only recorded clips has none."], see=["blast", "play_anim"], status=BUILT)
 
+# ---------------------------------------------------------------- Bots (Part 8)
+w("Bots", "skill", "skill NAME(SETTING: float = START, ...) { ... }",
+  "A skill file in skills/: one look at the world and one answer, every frame, for every bot that uses it.",
+  "It reads senses (ground, ground.ahead, ground.across, near.distance, near.direction) and sets what the bot does, per second (my.forward, my.turn, my.up, my.tilt, my.roll). Skills add up. No wait, no while.",
+  """skill march(speed: float = 4.0) {
+    my.forward = speed;
+}""", remarks=["Save the file and the bots change within half a second."], see=["fuzzy", "use"], status=BUILT)
+w("Bots", "fuzzy", "fuzzy SENSE in LO..HI { NAME => VALUE, ... }",
+  "A smooth answer: the names are spread evenly over the range and their values blended by where the sense is.",
+  "Only in a skill. Ground halfway between 'on it' (0) and 'above' (300) gives 150.",
+  """my.up = fuzzy ground in -10.0..10.0 { below => -300.0, on_it => 0.0, above => 300.0 };""", see=["skill"], status=BUILT)
+w("Bots", "use", "use SKILL;   use SKILL(SETTING: VALUE, ...);   use ... on GROUP;",
+  "Turn a skill on for my bot (or a group), or change the settings of one already on.",
+  "Settings are given by name; the rest keep their values. Using a skill already on doesn't start it over.",
+  "use avoid_others(range: 6);", see=["drop", "on GROUP"], status=BUILT)
+w("Bots", "drop", "drop SKILL;   drop SKILL on GROUP;", "Turn a skill off. What it was adding stops at once.", "", "drop avoid_others;", see=["use"], status=BUILT)
+w("Bots", "SKILL.SETTING", "SKILL.SETTING", "Read or set one setting of a skill my bot is using.", "GROUP.SKILL.SETTING does it for a whole group.",
+  "follow_terrain.climb = 100;", remarks=["Reading GROUP.SKILL.SETTING gives the first bot's.", "A bot that isn't using the skill: a red line once, and nothing changes."], see=["use"], status=BUILT)
+w("Bots", "on GROUP", "use ... on GROUP;   drop ... on GROUP;", "Do it to every bot in a group at once.",
+  "The group's name is the name of its node in the Node Graph. Without on, it's my bot.", "use march(speed: 8) on knights;", see=["use", "sim"], status=BUILT)
+w("Bots", "my.group", "my.group", "The name of my bot's group.", "Compare it with a name in quotes (== or !=), or send something to the whole group: use march on my.group;", 'if my.group == "knights" { use march(speed: 8); }', see=["on GROUP"], status=BUILT)
+w("Bots", "sim", "sim NAME() { ... }",
+  "A director for Go: written like an action, on a script node in the cell that isn't wired to any object.",
+  "Every sim in the cell's own scripts starts when you press Go. No my, no you: it talks to groups with on. Its waits count simulation steps, so Go gives the same shot every time. F8 doesn't run it.",
+  """sim battle() {
+    use follow_terrain on knights;
+    wait_seconds(5);
+    use march(speed: 18) on knights;
+}""", see=["on GROUP", "use"], status=BUILT)
+
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [
     ("stop", "stop(OBJECT);", "Ends every task an object has.", "GameStudio's `proc_kill`."),
@@ -709,7 +740,7 @@ for x in W:
 C = ["# HEIDIC manual - contents and glossary", "",
      "Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.",
      "New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.", "",
-     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md) · [7. Physics](07_physics.md)", ""]
+     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md) · [7. Physics](07_physics.md) · [8. Bots, skills and the simulation](08_bots.md)", ""]
 for cat, about in CATS:
     items = [x for x in W if x["cat"] == cat]
     if not items: continue
