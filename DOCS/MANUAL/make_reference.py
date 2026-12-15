@@ -27,6 +27,7 @@ CATS = [
     ("Animation", "Playing a model's clips - walk, idle, a stagger - on its object (Part 6)."),
     ("Physics", "Objects that fall, tumble and bounce by themselves, pushes and blasts, ragdolls (Part 7)."),
     ("Bots", "Cortex's bots: skills that run every frame, actions for crowds, and directing Go (Part 8)."),
+    ("Mannequins", "The MotionBricks mannequin as a bot: the AI makes his every step; send him somewhere, sit him down (Part 8, section 11)."),
     ("Cells", "Places: loading a cell."),
     ("Time", "How long a frame took, how long Play has run."),
     ("Maths", "Numbers, operators and maths functions."),
@@ -790,6 +791,54 @@ w("Bots", "sim", "sim NAME() { ... }",
     wait_seconds(5);
     use march(speed: 18) on knights;
 }""", see=["on GROUP", "use"], status=BUILT)
+
+# ---------------------------------------------------------------- Mannequins (MotionBricks bots, Dec 15 2026)
+TARGET = ("TARGET", "where to: an object's name in quotes (\"Well\"), player, you, or x and z in feet (40, -12).")
+w("Mannequins", "walk_to", "walk_to(TARGET);",
+  "Walk there, and wait until he's there.",
+  "My mannequin walks to the target and the action waits until he's within 2 feet of it (3 feet of a person) - like wait_anim, other tasks keep running. "
+  "The AI makes every step: he turns, speeds up, slows down as he arrives, and jumps, vaults or ducks any smart object (Rigging > MotionBricks > Smart objects) on his way.",
+  """action errands() {
+    walk_to("Well");
+    walk_to(40, -12);      // x, z in feet
+    walk_to(player);
+}""",
+  params=[TARGET],
+  remarks=["Only a MotionBricks mannequin walks this way: any other object gets a red line. A mannequin with an action is a bot; the first one without is the player.",
+           "A target that moves (player, you, a moving object) is followed until he reaches it.",
+           "He passes through people and things that aren't smart objects: there's no bumping yet.",
+           "A new order (walk_to, run_to ...) from another task of his replaces this one; this one then stops waiting."],
+  see=["run_to", "sit_on", "stand_up", "wait_anim"])
+w("Mannequins", "run_to", "run_to(TARGET);",
+  "Run there, and wait until he's there.",
+  "Like walk_to, at a run. He drops to a walk for the last 13 feet so he stops where he's sent, not a stride past.",
+  """action chaser() {
+    while true {
+        run_to(player);
+        wait_seconds(1);
+    }
+}""",
+  params=[TARGET],
+  remarks=["Running into a low box or a wall, he jumps or vaults it at a run - the jump is picked by his speed."],
+  see=["walk_to", "sit_on"])
+w("Mannequins", "sit_on", "sit_on(\"SEAT\");",
+  "Walk to a seat and sit down; waits until he's sat.",
+  "SEAT is an object made a Seat in Rigging > MotionBricks > Smart objects. He walks over, turns and sits, and the action goes on once he's in the sitting loop. "
+  "A bot sits only on the seat he's told to: walking past another seat doesn't catch him.",
+  """sit_on("Bench");
+wait_seconds(5);
+stand_up();""",
+  params=[("SEAT", "the seat's name in quotes, or you.")],
+  remarks=["An object that isn't a Seat is a red line: select it and pick Seat in Smart objects."],
+  see=["stand_up", "walk_to"])
+w("Mannequins", "stand_up", "stand_up();",
+  "Stand up from the seat; waits until he's on his feet.",
+  "My mannequin gets up from the seat he's on (as the player does with I). Not sitting: it does nothing and doesn't wait.",
+  """sit_on("Bench");
+wait_seconds(5);
+stand_up();
+walk_to("Door");""",
+  see=["sit_on"])
 
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [

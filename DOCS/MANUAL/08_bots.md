@@ -243,3 +243,41 @@ These are my picks; change any before it's built:
 5. **The cell's own script is a script node with no wire**, rather than a wire to a "cell" node (there isn't one in the Node Graph yet).
 6. **`sim` waits count simulation steps** (1/60 of a second), so Go is repeatable. The cost: if the computer can't keep up, Go runs slower than real time rather than skipping.
 7. **Recording Go onto a timeline**, to scrub and render a shot, is left for later. It would come with LIME's Cinema shots.
+
+---
+
+## 11. MotionBricks mannequins as bots
+
+> Built Dec 15 2026 (MotionBricks step 5).
+
+The MotionBricks mannequin (Rigging > MotionBricks > Add the mannequin) is a different kind of bot: no skills and no proxies. NVIDIA's motion AI makes every step he takes, and his action just tells him where to go.
+
+- **Who's who:** in F8, a mannequin **with an action** is a bot. The first mannequin **without** one is the player (W A S D, as in step 3). Add as many mannequins as you like.
+- **Four words**, and each one waits until it's done, like `wait_anim`:
+
+| Word | Does |
+|---|---|
+| [`walk_to(TARGET);`](reference/walk_to.md) | walk there |
+| [`run_to(TARGET);`](reference/run_to.md) | run there (a walk for the last 13 feet) |
+| [`sit_on("SEAT");`](reference/sit_on.md) | walk to a seat and sit down |
+| [`stand_up();`](reference/stand_up.md) | get up from the seat |
+
+**TARGET** is an object's name in quotes, `player`, `you`, or x and z in feet.
+
+```
+action errands() {
+    while true {
+        walk_to("Well");       // waits till he's there
+        run_to(player);
+        sit_on("Bench");       // walks over, sits
+        wait_seconds(5);
+        stand_up();
+        walk_to(40, -12);      // x, z in feet
+    }
+}
+```
+
+- **Smart objects on the way play by themselves:** a low box he jumps, a wall he vaults, a bar he ducks (Rigging > MotionBricks > Smart objects). A **seat** catches him only when he's told `sit_on` it.
+- **He's there** within 2 feet of a place, 3 feet of a person. A moving target (player, you) is followed until he reaches it.
+- **No bumping yet:** bots pass through each other, the player and anything that isn't a smart object.
+- **How many:** each bot asks the AI for his next second or so of motion now and then; the asks of all the bots go to the graphics card together, up to 16 at a time. How many bots LIME carries at 60 frames a second is the next test.
