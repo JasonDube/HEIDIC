@@ -1,6 +1,6 @@
 # HEIDIC Manual, Part 1: Actions and `wait`
 
-[Contents and glossary: every word, with an example](00_contents.md) · [Part 8: Bots](08_bots.md)
+[Contents and glossary: every word, with an example](00_contents.md) · [Part 8: Bots](08_bots.md) · [Part 9: The game, main and include](09_game.md)
 
 > Status (Dec 13 2026): **step 1 is built in LIME** (see section 9 for exactly what works). Not built yet: `you`, events, `stop(obj)`, `only_one`, values passed to functions, and the finished-game player (Nitro outside LIME).
 

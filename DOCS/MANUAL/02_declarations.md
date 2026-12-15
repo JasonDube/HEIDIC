@@ -1,6 +1,6 @@
 # HEIDIC Manual, Part 2: Declarations (what goes at the top)
 
-[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 8: Bots](08_bots.md)
+[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 8: Bots](08_bots.md) · [Part 9: The game, main and include](09_game.md)
 
 > Status (Dec 13 2026): **built** in LIME (step 2): `var`, `var my.`, `sound`, `image`, `model`, and every check in section 7. Files declared with `sound`, `image` and `model` are found by name and checked now; loading and using them come with the parts that need them (playing sounds, drawing pictures, `create`). Demo: open HeidicDemo's `cells/coins.cell` and press F8.
 

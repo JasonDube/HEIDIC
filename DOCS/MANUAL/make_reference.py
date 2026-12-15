@@ -16,6 +16,7 @@ def w(cat, name, sig, short, text, example, params=None, returns=None, remarks=N
 
 CATS = [
     ("Program structure", "How a script is laid out: where the game starts, actions, functions, locals, comments."),
+    ("The game", "How a whole game holds together: the game file, main, include, the shared library, the game page (Part 9)."),
     ("Declarations", "What goes at the top of a file: globals, values on objects, files the game uses (Part 2)."),
     ("Flow", "Loops and choices."),
     ("Waiting and tasks", "The scheduler: how hundreds of actions run side by side, one frame at a time."),
@@ -36,33 +37,109 @@ CATS = [
 # ---------------------------------------------------------------- Program structure
 w("Program structure", "main", "fn main(): void { ... }",
   "Where the game starts. Runs once when Play starts.",
-  "The function every game starts with. Nitro looks for `fn main()` in the project's scripts and runs it once, when you press F8 in LIME "
-  "(and, later, when someone starts the finished game). It runs before any object's action starts. `main` belongs to no object, so it has no `my`.",
+  "The function every game starts with. It belongs to the game, not to any cell: it's in the game's main script (`main.hd`, named in game.json). "
+  "Nitro runs it once, when you press F8 in any cell of the game (and, later, when someone starts the finished game). It runs before any object's "
+  "action starts. `main` belongs to no object, so it has no `my`.",
   """fn main(): void {
     print("the game begins");
     load_cell("damage");    // opens <project>/cells/damage.cell
 }""",
   remarks=["A project has one `main`. Two files that both have one is a mistake, shown in red.",
+           "F8 in any cell runs main first, then the open cell plays. `load_cell` does nothing when a cell is already open, so each cell can still be tried on its own.",
            "`main` can `wait` like any other function: it's a task too.",
            "Using `my` inside `main` stops it with a red line: main belongs to no object.",
            "A project with no `main` still plays: every object's action starts anyway."],
-  see=["fn", "action", "load_cell", "main.hd"])
+  see=["fn", "action", "load_cell", "main.hd", "include", "game.json"])
 
 w("Program structure", "main.hd", "main.hd",
   "The project's first script file, in the project folder.",
-  "Where a project's game script lives. Nitro reads `main.hd` and every other `.hd` file in the project folder and in its `scripts/` folder, "
-  "as one script. The project is the folder holding `lime.project`, found from the cell you have open. (Files in `skills/` are crowd skills, not game script.)",
+  "The game's main script: `fn main()`, the game's globals, and an `include` line for every other script the game uses. "
+  "In a **game** (a folder with game.json), Nitro reads main.hd, the files it includes, and the open cell's script nodes - nothing else. "
+  "In a project that isn't a game (only `lime.project`), Nitro reads `main.hd` and every other `.hd` file in the folder and its `scripts/` folder, "
+  "as one script. (Files in `skills/` are crowd skills, not game script.)",
   """my_game/
-    lime.project
-    main.hd           <- fn main() and actions
+    game.json         <- "main": "main.hd"
+    main.hd           <- include lines, globals, fn main()
     scripts/
-        enemies.hd    <- more actions, read with main.hd
+        enemies.hd    <- included by main.hd
     cells/
         damage.cell""",
   remarks=["No scripts yet? Attributes > Action has a **Make main.hd** button. It writes a starter file and opens it.",
            "Attributes > Action > **Edit** opens the script holding the chosen action in Windows > Code.",
-           "Saving a script is enough: LIME reads it again within half a second, even during Play."],
-  see=["main", "action"], file="main_hd")
+           "Saving a script is enough: LIME reads it again within half a second, even during Play.",
+           "game.json can name another file as main (`\"main\": \"game.hd\"`). If that file isn't there, a red line says so."],
+  see=["main", "action", "include", "game.json"], file="main_hd")
+
+# ---------------------------------------------------------------- The game (Part 9)
+w("The game", "include", "include \"FILE.hd\";",
+  "Makes another script part of the game.",
+  "Written at the top of a file. In a game, a script counts only if it's included - by main.hd, or by a file main.hd includes. "
+  "Nitro looks for FILE in four places and takes the first: beside the file that includes it, the game's `scripts/` folder, the game's folder, "
+  "and the shared library (`~/Documents/HEIDIC/lib`). So a game's own file beats a shared one of the same name.",
+  """// main.hd
+include "characters.hd";    // shared library: target_guard, friendly
+include "gun.hd";           // the game's own: scripts/gun.hd
+
+fn main(): void {
+    load_cell("range");
+}""",
+  params=[("FILE", "the script's file name, in quotes, with its .hd")],
+  remarks=["Libraries can include libraries. A file included twice is read once.",
+           "Not found: a red line names every place it looked.",
+           "An action given to an object but in a file nobody includes: a red line (Attributes > Action, and on F8) says which file has it, and the line to add to main.hd.",
+           "A cell's script nodes count as that cell including their files: no include line needed.",
+           "In a project that isn't a game, every script is read anyway; include lines there do no harm."],
+  see=["main.hd", "shared library", "game.json", "game page"])
+
+w("The game", "game.json", "game.json",
+  "The game file: name, main script, root cell, worlds and cells.",
+  "A folder with a game.json is a game. It names the game's main script, its **root** cell (where the game begins) and its worlds, each with its cells "
+  "(files in `cells/`). A cell can hold cells. The game page writes it for you; any other lines in it are kept.",
+  """{
+  "name": "HeidicDemo",
+  "main": "main.hd",
+  "start": "lessons/demo",
+  "worlds": [
+    { "name": "lessons", "cells": ["demo", "gun", { "name": "town", "cells": ["inn"] }] }
+  ]
+}""",
+  remarks=["**start** is the root cell, written world/cell. Windows > Games > Open opens it.",
+           "A folder with only `lime.project` is a project, not a game: a model, an asset, a few cells.",
+           "Older games have a module.json instead; LIME still reads it."],
+  see=["main.hd", "include", "game page"], file="game_json")
+
+w("The game", "shared library", "~/Documents/HEIDIC/lib",
+  "Scripts every game can include.",
+  "A folder of HEIDIC scripts written once and used by many games: a lift, a guard, a gun. A game includes one by its name, "
+  "like any other script. If the game has its own file of the same name, the game's own is used.",
+  """// ~/Documents/HEIDIC/lib/lifts.hd
+action lift() {
+    ...
+}
+
+// any game's main.hd
+include "lifts.hd";""",
+  remarks=["HeidicDemo uses two: characters.hd and lifts.hd.",
+           "On the game page a shared library says **shared library** under its name."],
+  see=["include", "main.hd"], file="shared_library")
+
+w("The game", "game page", "Node Graph > game",
+  "The game drawn as a map, with you are here.",
+  "The Node Graph's **game** page draws the open cell's game as a tree: the game, main.hd with the scripts it includes under it, "
+  "then each world and its cells. The cell you have open is green, **you are here**; the root cell is gold, **root**. "
+  "A script in the game folder that nobody includes sits apart at the bottom, greyed. It's a map: it doesn't open other cells.",
+  """GAME  HeidicDemo
+  script  main.hd            main script
+    script  lifts.hd         shared library
+    script  gun.hd           included
+  world  lessons
+    cell  demo     - root
+    cell  gun      - you are here""",
+  remarks=["The mouse wheel zooms. Zoomed out, each box is one line, except you are here and root.",
+           "Right-click the game: Add a world. A world: Add a cell, Rename..., Remove the world. A cell: Make it the root cell, Add a cell inside it, Take it out of the game.",
+           "A cell in cells/ that's in no world is shown apart, greyed: right-click > Put it in a world.",
+           "A project that isn't a game yet: the page has a Make ... a game button. It writes game.json with every cell in one world."],
+  see=["game.json", "include", "script node"], file="game_page")
 
 w("Program structure", "action", "action NAME() { ... }",
   "Code that belongs to an object and runs for as long as it lives.",
@@ -740,7 +817,7 @@ for x in W:
 C = ["# HEIDIC manual - contents and glossary", "",
      "Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.",
      "New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.", "",
-     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md) · [7. Physics](07_physics.md) · [8. Bots, skills and the simulation](08_bots.md)", ""]
+     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md) · [7. Physics](07_physics.md) · [8. Bots, skills and the simulation](08_bots.md) · [9. The game, main and include](09_game.md)", ""]
 for cat, about in CATS:
     items = [x for x in W if x["cat"] == cat]
     if not items: continue
