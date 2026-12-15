@@ -811,7 +811,7 @@ w("Mannequins", "walk_to", "walk_to(TARGET);",
   see=["run_to", "sit_on", "stand_up", "wait_anim"])
 w("Mannequins", "run_to", "run_to(TARGET);",
   "Run there, and wait until he's there.",
-  "Like walk_to, at a run. He drops to a walk for the last 13 feet so he stops where he's sent, not a stride past.",
+  "Like walk_to, at a run. He drops to a walk for the last 26 feet so he stops where he's sent, not a stride past.",
   """action chaser() {
     while true {
         run_to(player);

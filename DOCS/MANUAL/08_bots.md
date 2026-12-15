@@ -258,7 +258,7 @@ The MotionBricks mannequin (Rigging > MotionBricks > Add the mannequin) is a dif
 | Word | Does |
 |---|---|
 | [`walk_to(TARGET);`](reference/walk_to.md) | walk there |
-| [`run_to(TARGET);`](reference/run_to.md) | run there (a walk for the last 13 feet) |
+| [`run_to(TARGET);`](reference/run_to.md) | run there (a walk for the last 26 feet) |
 | [`sit_on("SEAT");`](reference/sit_on.md) | walk to a seat and sit down |
 | [`stand_up();`](reference/stand_up.md) | get up from the seat |
 
@@ -280,4 +280,5 @@ action errands() {
 - **Smart objects on the way play by themselves:** a low box he jumps, a wall he vaults, a bar he ducks (Rigging > MotionBricks > Smart objects). A **seat** catches him only when he's told `sit_on` it.
 - **He's there** within 2 feet of a place, 3 feet of a person. A moving target (player, you) is followed until he reaches it.
 - **No bumping yet:** bots pass through each other, the player and anything that isn't a smart object.
-- **How many:** each bot asks the AI for his next second or so of motion now and then; the asks of all the bots go to the graphics card together, up to 16 at a time. How many bots LIME carries at 60 frames a second is the next test.
+- **How many:** each bot asks the AI for his next second or so of motion now and then; the asks of all the bots go to the graphics card together, up to 16 at a time. The AI keeps up with about 200 bots at 60 frames a second on an RTX 3060; drawing them is the limit today (50 bots: about 47 frames a second).
+- **Your own characters too** (Dec 15 2026, MotionBricks step 6): select a rigged character (Hild, a MakeHuman body ...) and tick Rigging > MotionBricks > Our characters > **MotionBricks moves** it. In F8 it's moved exactly as a mannequin is - the player without an action, a bot with one, the same four words - with the AI's motion fitted to its own body and height. Demo: HeidicDemo cell **hild** (you are Hild).

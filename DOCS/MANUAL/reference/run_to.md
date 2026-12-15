@@ -6,7 +6,7 @@
 run_to(TARGET);
 ```
 
-Like walk_to, at a run. He drops to a walk for the last 13 feet so he stops where he's sent, not a stride past.
+Like walk_to, at a run. He drops to a walk for the last 26 feet so he stops where he's sent, not a stride past.
 
 ## Parameters
 
