@@ -253,7 +253,7 @@ These are my picks; change any before it's built:
 The MotionBricks mannequin (Rigging > MotionBricks > Add the mannequin) is a different kind of bot: no skills and no proxies. NVIDIA's motion AI makes every step he takes, and his action just tells him where to go.
 
 - **Who's who:** in F8, a mannequin **with an action** is a bot. The first mannequin **without** one is the player (W A S D, as in step 3). Add as many mannequins as you like.
-- **Four words**, and each one waits until it's done, like `wait_anim`:
+- **Five words**, and each one waits until it's done, like `wait_anim`:
 
 | Word | Does |
 |---|---|
@@ -261,6 +261,7 @@ The MotionBricks mannequin (Rigging > MotionBricks > Add the mannequin) is a dif
 | [`run_to(TARGET);`](reference/run_to.md) | run there (a walk for the last 26 feet) |
 | [`sit_on("SEAT");`](reference/sit_on.md) | walk to a seat and sit down |
 | [`stand_up();`](reference/stand_up.md) | get up from the seat |
+| [`perform("CLIP");`](reference/perform.md) | do a clip made from words, start to end |
 
 **TARGET** is an object's name in quotes, `player`, `you`, or x and z in feet.
 
@@ -277,6 +278,7 @@ action errands() {
 }
 ```
 
+- **A clip from words** (Dec 15 2026, Kimodo step 4): `perform("a person waves hello with the right hand")` - any clip made in Rigging > MotionBricks > Make a clip from words, by its words. The AI walks him into the clip's first pose, the clip plays as made from where he stands, then the AI takes him on. Make the clips ahead of time: Kimodo takes about half a minute a clip. Demo: HeidicDemo cell **mannequins** (Ann waves once she's home).
 - **Smart objects on the way play by themselves:** a low box he jumps, a wall he vaults, a bar he ducks (Rigging > MotionBricks > Smart objects). A **seat** catches him only when he's told `sit_on` it.
 - **He's there** within 2 feet of a place, 3 feet of a person. A moving target (player, you) is followed until he reaches it.
 - **No bumping yet:** bots pass through each other, the player and anything that isn't a smart object.

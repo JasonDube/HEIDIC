@@ -31,7 +31,7 @@ action errands() {
 
 ## See also
 
-[run_to](run_to.md) · [sit_on](sit_on.md) · [stand_up](stand_up.md) · [wait_anim](wait_anim.md)
+[run_to](run_to.md) · [sit_on](sit_on.md) · [stand_up](stand_up.md) · [perform](perform.md) · [wait_anim](wait_anim.md)
 
 ---
 [Contents](../00_contents.md)

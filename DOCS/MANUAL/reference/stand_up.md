@@ -19,7 +19,7 @@ walk_to("Door");
 
 ## See also
 
-[sit_on](sit_on.md)
+[sit_on](sit_on.md) · [perform](perform.md)
 
 ---
 [Contents](../00_contents.md)

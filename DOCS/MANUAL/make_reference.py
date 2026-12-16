@@ -808,7 +808,7 @@ w("Mannequins", "walk_to", "walk_to(TARGET);",
            "A target that moves (player, you, a moving object) is followed until he reaches it.",
            "He passes through people and things that aren't smart objects: there's no bumping yet.",
            "A new order (walk_to, run_to ...) from another task of his replaces this one; this one then stops waiting."],
-  see=["run_to", "sit_on", "stand_up", "wait_anim"])
+  see=["run_to", "sit_on", "stand_up", "perform", "wait_anim"])
 w("Mannequins", "run_to", "run_to(TARGET);",
   "Run there, and wait until he's there.",
   "Like walk_to, at a run. He drops to a walk for the last 26 feet so he stops where he's sent, not a stride past.",
@@ -838,7 +838,21 @@ w("Mannequins", "stand_up", "stand_up();",
 wait_seconds(5);
 stand_up();
 walk_to("Door");""",
-  see=["sit_on"])
+  see=["sit_on", "perform"])
+w("Mannequins", "perform", "perform(\"CLIP\");",
+  "Do one of the mannequin's clips, start to end; waits until he's done.",
+  "CLIP is a clip made from words (Rigging > MotionBricks > Make a clip from words), named by its words as the clip list shows them, "
+  "without the (try N). The AI walks him into the clip's first pose, the clip plays just as it was made, from where he stands and facing "
+  "the way he faces, and then the AI takes him on from its last pose - idle, or walking to his next order.",
+  """walk_to("Console");
+perform("a person presses buttons on a panel");
+sit_on("Chair");""",
+  params=[("CLIP", "the clip's words in quotes. The first try is used; for another add its number: \"a person waves hello with the right hand_01\" is try 2. NVIDIA's own clips by their file names work too.")],
+  remarks=["Make the clips ahead of time: making one takes Kimodo about half a minute, too slow for the middle of a game.",
+           "A clip that travels (a backflip, a walk) moves him too: he ends where the clip leaves him.",
+           "No clip by that name: a red line, and the action goes on.",
+           "Seated: he gets off the seat at once and does it."],
+  see=["walk_to", "sit_on", "play_anim"])
 
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [
