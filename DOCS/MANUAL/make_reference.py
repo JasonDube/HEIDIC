@@ -17,6 +17,7 @@ def w(cat, name, sig, short, text, example, params=None, returns=None, remarks=N
 CATS = [
     ("Program structure", "How a script is laid out: where the game starts, actions, functions, locals, comments."),
     ("The game", "How a whole game holds together: the game file, main, include, the shared library, the game page (Part 9)."),
+    ("The land", "A cell's surroundings: which plants grow there and how, the tall grass, the wind, the clouds (Part 10)."),
     ("Declarations", "What goes at the top of a file: globals, values on objects, files the game uses (Part 2)."),
     ("Flow", "Loops and choices."),
     ("Waiting and tasks", "The scheduler: how hundreds of actions run side by side, one frame at a time."),
@@ -49,7 +50,8 @@ w("Program structure", "main", "fn main(): void { ... }",
            "F8 in any cell runs main first, then the open cell plays. `load_cell` does nothing when a cell is already open, so each cell can still be tried on its own.",
            "`main` can `wait` like any other function: it's a task too.",
            "Using `my` inside `main` stops it with a red line: main belongs to no object.",
-           "A project with no `main` still plays: every object's action starts anyway."],
+           "A project with no `main` still plays: every object's action starts anyway.",
+           "The game's plants are named at the top of main.hd (`plant cedar = \"cedar.glb\";`), and its `fn world` holds what's the same in every cell (Part 10)."],
   see=["fn", "action", "load_cell", "main.hd", "include", "game.json"])
 
 w("Program structure", "main.hd", "main.hd",
@@ -854,6 +856,91 @@ sit_on("Chair");""",
            "Seated: he gets off the seat at once and does it."],
   see=["walk_to", "sit_on", "play_anim"])
 
+
+# ---------------------------------------------------------------- The land (Part 10, Dec 16 2026)
+LAND = "Built in CLIME (Dec 16 2026) - comes to LIME with the move"
+w("The land", "plant", "plant NAME = \"FILE.glb\";",
+  "Names a plant the game can use. Top of main.hd; grows nothing by itself.",
+  "Ties a word to a plant model, so every cell's script can say how it grows: `cedar.cover = 8;`. Write it once, at the top of the game's "
+  "`main.hd`. Naming a plant grows nothing - a plant grows only in a cell whose script gives it a `cover` above 0. The file is looked for in "
+  "the game's `models/` folder, then the game folder, then LIME's own plants (`assets/plants`).",
+  """plant cedar  = "cedar.glb";
+plant privet = "bush_privet_01.glb";
+plant pink   = "grass_flower_pink.glb";""",
+  remarks=["A file that can't be found is a red line naming it.",
+           "Every plant named here is listed in the Vegetation panel, with a box: grows in this cell or not."],
+  see=["plant settings", "cell", "main.hd"], status=LAND)
+w("The land", "world", "fn world(): void { ... }",
+  "The game's settings for every cell. In main.hd; runs first, every time a cell opens.",
+  "A plain function in `main.hd` for what's the same in every cell of the game - a default wind, say. It runs when a cell opens and whenever a "
+  "script is saved, before the cell's own `fn cell`, which then says what's different there. Settings, variables, `if`, `while` and maths "
+  "work; `wait`, objects, keys, sounds and the player don't (they belong to actions and `fn main`).",
+  """fn world(): void {
+    wind.strength = 40;     // a breeze everywhere, unless a cell says otherwise
+}""",
+  remarks=["Optional: a game with no `fn world` just runs each cell's `fn cell`."],
+  see=["cell", "main", "wind"], status=LAND)
+w("The land", "cell", "fn cell(): void { ... }",
+  "This cell's own settings: what grows here, its grass, wind and clouds. In the cell's unwired script node.",
+  "A plain function in the cell's **own script** - the script node in its Node Graph that isn't wired to any object (Part 8). It runs when "
+  "the cell opens, after the game's `fn world`, and again every time you save, so the field changes in front of you. A mistake turns the "
+  "node red and the cell keeps what it had. The Vegetation panel writes its changes in here too: the script is the one true record.",
+  """fn cell(): void {
+    cedar.cover = 8;
+    cedar.apart = 16;
+    grass.cover = 30;
+    clouds.on = on;
+}""",
+  remarks=["A cell with no script yet: the first change in the Vegetation panel makes one, a script node named after the cell.",
+           "Double-click the node (scene page) or the script on the game page to open it.",
+           "`wait`, objects, keys, sounds and the player give a red line: fn cell runs as the cell opens, before anything moves."],
+  see=["world", "plant settings", "grass", "wind", "clouds", "script node"], status=LAND)
+w("The land", "plant settings", "NAME.SETTING = value;",
+  "How a named plant grows: cover, apart, slope, below, lean, size_min, size_max, patch, first, out_to, parts, seed.",
+  "Set in `fn cell` (or `fn world`) for a plant named with `plant`. **cover** - the share of the land its stands cover, in percent (0: it "
+  "doesn't grow). **apart** - no other plant closer, in feet. **slope** - never on ground steeper, in degrees (30). **below** - only below "
+  "this share of the hills' height, in percent (100). **lean** - how much it leans with the slope, in percent (0). **size_min**, **size_max** "
+  "- its size, in percent of the model's own (80, 120). **patch** - its stands are about this many feet across (80). **first** - who claims a "
+  "spot first, the higher wins (100). **out_to** - drawn out to this far, in feet. **parts** - on: bends away from your feet. **seed** - "
+  "another pattern of stands.",
+  """pink.cover = 91;
+pink.slope = 35;
+pink.out_to = 1000;
+pink.parts = on;
+cedar.first = 300;      // trees claim their spots before the flowers""",
+  remarks=["cover is a real share: `cedar.cover = 20` puts cedar stands over a fifth of the land; slope, height and apart thin out what grows inside them.",
+           "A misspelt setting is a red line listing the right ones: `cedar has no cvoer - it has cover, apart, ...`."],
+  see=["plant", "cell", "grass"], status=LAND)
+w("The land", "grass", "grass.SETTING = value;",
+  "Tall grass in patches that bends as you walk through: cover, patch, fade, low, high, thick, stiff, dry, dark, seed.",
+  "**cover** - the share of the land with grass, in percent (0: none). **patch** - patches about this many feet across (92). **fade** - each "
+  "patch thins out over its last few feet (6). **low**, **high** - the shortest and tallest blades, in feet (4, 6). **thick** - blades per "
+  "square foot (28). **stiff** - 100 stands straight up, 0 droops (80). **dry** - towards straw (0). **dark** - a deeper green (0). **seed** - "
+  "another pattern of patches.",
+  """grass.cover = 30;
+grass.patch = 90;
+grass.low = 4;
+grass.high = 6;
+grass.dark = 25;""",
+  see=["cell", "wind"], status=LAND)
+w("The land", "wind", "wind.SETTING = value;",
+  "The wind that sways the grass and flowers: strength, gusts, toward.",
+  "**strength** - 0 is still, 100 a gale (50). **gusts** - on: it comes and goes; off: a steady push (on). **toward** - the way it blows, in "
+  "degrees round from north (30). In an action during Play it changes at once - a storm coming in.",
+  """wind.strength = 50;
+wind.gusts = on;
+wind.toward = 90;""",
+  see=["grass", "clouds", "cell"], status=LAND)
+w("The land", "clouds", "clouds.SETTING = value;",
+  "This cell's clouds: on, cover, height, thick, size, drift, toward, seed.",
+  "Any clouds line turns them on, unless it says `clouds.on = off;`. **cover** - how much of the sky, in percent. **height** - their bottoms, "
+  "in feet. **thick** - how deep, in feet. **size** - bigger or smaller (1 is usual). **drift** - how fast, in mph. **toward** - the way they "
+  "drift, in degrees. **seed** - another sky.",
+  """clouds.on = on;
+clouds.cover = 45;
+clouds.drift = 10;      // mph""",
+  see=["wind", "cell"], status=LAND)
+
 # ---------------------------------------------------------------- Coming next
 for nm, sig, short, text in [
     ("stop", "stop(OBJECT);", "Ends every task an object has.", "GameStudio's `proc_kill`."),
@@ -880,13 +967,13 @@ for x in W:
 C = ["# HEIDIC manual - contents and glossary", "",
      "Every word of HEIDIC game script, by category. Each word has its own page: what it does, an example, and words that go with it.",
      "New words get a page the day they're built. Status: **built** words work in LIME now; *planned* ones are designed but not built.", "",
-     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md) · [7. Physics](07_physics.md) · [8. Bots, skills and the simulation](08_bots.md) · [9. The game, main and include](09_game.md)", ""]
+     "**Chapters:** [1. Actions and wait](01_wait.md) · [2. Declarations](02_declarations.md) · [3. Events and you](03_events.md) · [4. Keys, the mouse and the player](04_keys.md) · [5. Sound](05_sound.md) · [6. Animation](06_animation.md) · [7. Physics](07_physics.md) · [8. Bots, skills and the simulation](08_bots.md) · [9. The game, main and include](09_game.md) · [10. The land: plants, grass, wind and clouds](10_land.md)", ""]
 for cat, about in CATS:
     items = [x for x in W if x["cat"] == cat]
     if not items: continue
     C += [f"## {cat}", "", about, "", "| Word | Written | What it means |", "|---|---|---|"]
     for x in items:
-        mark = "" if x["status"] == BUILT else " *(planned)*"
+        mark = "" if x["status"] == BUILT else " *(in CLIME - comes to LIME with the move)*" if x["status"].startswith("Built in CLIME") else " *(planned)*"
         C.append(f"| [**{x['name']}**](reference/{x['file']}.md) | `{x['sig']}` | {x['short']}{mark} |")
     C.append("")
 C += ["## A-Z", "", " · ".join(f"[{x['name']}](reference/{x['file']}.md)" for x in sorted(W, key=lambda x: x['name'].lower().lstrip('.'))), ""]

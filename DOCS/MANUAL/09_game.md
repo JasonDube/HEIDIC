@@ -1,6 +1,6 @@
 # HEIDIC Manual, Part 9: The game, main and include
 
-[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 4: Keys, the mouse and the player](04_keys.md) · [Part 5: Sound](05_sound.md) · [Part 6: Animation](06_animation.md) · [Part 7: Physics](07_physics.md) · [Part 8: Bots, skills and the simulation](08_bots.md)
+[Contents and glossary: every word, with an example](00_contents.md) · [Part 1: Actions and wait](01_wait.md) · [Part 2: Declarations](02_declarations.md) · [Part 3: Events and you](03_events.md) · [Part 4: Keys, the mouse and the player](04_keys.md) · [Part 5: Sound](05_sound.md) · [Part 6: Animation](06_animation.md) · [Part 7: Physics](07_physics.md) · [Part 8: Bots, skills and the simulation](08_bots.md) · [Part 10: The land](10_land.md)
 
 > Status (Dec 14 2026): built. Everything in this chapter works in LIME. The demo is HeidicDemo itself: its `game.json`, its `main.hd`, and the **game** page of the Node Graph.
 
@@ -102,6 +102,10 @@ include "lift.hd" - there's no lift.hd beside it, in the game's scripts/ or fold
 ### A cell's script nodes
 
 A script wired to objects with a **script node** in the Node Graph (Part 1) counts as that cell including it. You don't have to add it to main as well. It counts only while that cell is open. (Each HeidicDemo lesson has one for its own script: the gun cell's `gun` node is `gun.hd`.)
+
+### The cell's own script
+
+A script node in the cell that **isn't wired to any object** is the cell's own. Its `fn cell` says what grows on the cell's land and how, its grass, wind and clouds; `main.hd` names the plants (`plant cedar = "cedar.glb";`) and its `fn world` says what's the same in every cell. All of that is [Part 10](10_land.md).
 
 ### F8 in any cell
 

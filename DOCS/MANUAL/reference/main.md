@@ -15,6 +15,7 @@ The function every game starts with. It belongs to the game, not to any cell: it
 - `main` can `wait` like any other function: it's a task too.
 - Using `my` inside `main` stops it with a red line: main belongs to no object.
 - A project with no `main` still plays: every object's action starts anyway.
+- The game's plants are named at the top of main.hd (`plant cedar = "cedar.glb";`), and its `fn world` holds what's the same in every cell (Part 10).
 
 ## Example
 
